@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "../components/BrandLogo";
 import { IconArrow } from "../components/Icons";
@@ -12,7 +13,9 @@ export default function Home() {
       <SiteNav />
       <main id="main">
         <section className="home-hero" aria-labelledby="hero-title">
-          <div className="home-hero-art" aria-hidden="true" />
+          <div className="home-hero-art" aria-hidden="true">
+            <Image src="/assets/loki-market-hero.webp" alt="" fill sizes="(max-width: 700px) 100vw, 68vw" preload />
+          </div>
           <div className="wrap home-hero-inner">
             <p className="loki-kicker"><span /> HashKey Chain Testnet</p>
             <h1 id="hero-title">Borrow against<br /><em>stocks.</em></h1>

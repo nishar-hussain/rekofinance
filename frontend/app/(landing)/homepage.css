@@ -264,3 +264,8 @@
   margin-top: 6px;
   color: var(--loki-muted);
 }
+
+.home-hero-art img {
+  object-fit: cover;
+  object-position: 71% 56%;
+}
