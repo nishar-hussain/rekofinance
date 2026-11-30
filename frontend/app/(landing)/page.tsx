@@ -1,40 +1,280 @@
 import Image from "next/image";
 import Link from "next/link";
-import BrandLogo from "../components/BrandLogo";
-import { IconArrow } from "../components/Icons";
+import MarketStatusExplorer from "../components/MarketStatusExplorer";
 import SiteNav from "../components/SiteNav";
-import LandingSections from "./LandingSections";
-import "./homepage.css";
+import BrandLogo from "../components/BrandLogo";
+import TokenIcon from "../components/TokenIcon";
+import {
+  IconArrow,
+  IconDoc,
+  IconHalt,
+  IconOracle,
+  IconMarketStatus,
+  IconShield,
+  IconSplit,
+  IconSteps,
+} from "../components/Icons";
+
+const STEPS = [
+  {
+    title: "Check eligibility",
+    body: "To borrow, your wallet needs a valid approval for the bStock you want to use as collateral.",
+  },
+  {
+    title: "Supply a bStock",
+    body: "Deposit a mock Tesla, NVIDIA, QQQ, SpaceX or Alphabet token as collateral in Loki’s Euler vaults on HashKey Chain Testnet. Each account uses one collateral stock.",
+  },
+  {
+    title: "Borrow USDT",
+    body: "Your borrowing limit depends on your collateral value, the stock’s market status, the remaining debt cap for that stock and the USDT available in the pool.",
+  },
+  {
+    title: "Monitor your position",
+    body: "Track your health factor as prices and debt change. A position can be liquidated when its health factor falls below 1 and the pool can value and transfer the collateral.",
+  },
+];
+
+const FEATURES = [
+  {
+    icon: <IconMarketStatus />,
+    title: "Lower borrowing limits outside regular hours",
+    body: "Loki lowers each stock’s loan-to-value limit after the regular session. That limit also applies if you withdraw collateral while you still owe USDT. With prices and debt held fixed, a session change leaves your health factor the same.",
+  },
+  {
+    icon: <IconOracle />,
+    title: "Stricter price checks for new loans",
+    body: "The testnet vaults use synthetic stock prices and mock USDT. A valid price gap can affect an existing loan’s health as soon as it appears in the feed. A large gap pauses new borrowing against the stock until an admin accepts a fresh price.",
+  },
+  {
+    icon: <IconSplit />,
+    title: "Stock splits",
+    body: "A 2-for-1 split can halve the displayed share price while doubling the number of shares shown. The keeper marks the stock CORP_ACTION ahead of a known split. This blocks new borrowing for that stock, and a changed multiplier stops pricing until the admin accepts a round that reflects it.",
+  },
+  {
+    icon: <IconHalt />,
+    title: "Trading halts, per stock",
+    body: "When Tesla is halted, Loki blocks new Tesla-backed loans and withdrawals of Tesla collateral that still backs a loan. Borrowers can repay in USDT. Other eligible stocks can still draw from the shared reserve when USDT is available.",
+  },
+  {
+    icon: <IconShield />,
+    title: "Eligibility and keeper checks",
+    body: "Loki requires a valid approval for the borrowing wallet and stock. If monitoring lapses, new loans pause. Borrowers with debt can still withdraw within the current loan-to-value limit if the pool has valid prices and no active halt, corporate action or guardian hold applies.",
+  },
+  {
+    icon: <IconSteps />,
+    title: "Liquidation with Euler",
+    body: "Euler uses collateral value and accrued debt to calculate your health factor. Below 1, a liquidator can repay debt and take collateral when price and transfer checks pass. Any shortfall affects the shared USDT reserve.",
+  },
+];
+
+const ROADMAP = [
+  {
+    tag: "Pool design",
+    title: "Shared USDT liquidity",
+    items: [
+      "One Euler debt vault and five collateral vaults",
+      "Synthetic stock pricing and borrowing limits for each stock and session",
+    ],
+    now: true,
+  },
+  {
+    tag: "Launch preparation",
+    title: "Eligibility and monitoring",
+    items: ["Wallet actions and market data from the deployed pool", "Automate eligibility, keeper reports and halt monitoring"],
+  },
+  {
+    tag: "Mainnet",
+    title: "Capped HashKey Chain deployment",
+    items: ["Calibrate launch limits against price gaps and liquidation depth", "Complete security review and confirm production license eligibility"],
+  },
+  {
+    tag: "Exploratory",
+    title: "Additional strategies",
+    items: ["Leveraged borrowing", "Shorting once borrowable stock-token supply exists"],
+  },
+];
+
+const DOCS = [
+  { href: "/docs#architecture", title: "Vault architecture", body: "Euler debt and collateral vaults, pricing and liquidation." },
+  { href: "/docs#deployment", title: "Testnet workspace", body: "The HashKey demo and its wallet flows." },
+  { href: "/docs/deployment", title: "Previous deployment", body: "Pool addresses, transaction records and contract roles." },
+  { href: "/docs/roadmap#design-decisions", title: "Design decisions", body: "How the project direction evolved." },
+];
 
 export default function Home() {
   return (
-    <div className="loki-home">
+    <>
       <a className="skip" href="#main">Skip to content</a>
       <SiteNav />
-      <main id="main">
-        <section className="home-hero" aria-labelledby="hero-title">
-          <Image className="home-hero-art" src="/assets/loki-gallery.webp" alt="" fill
-            sizes="(max-width: 1450px) 100vw, 1400px" preload />
-          <header className="home-hero-heading">
-            <p className="home-hero-network">Euler vaults on HashKey Testnet</p>
-            <h1 id="hero-title">Borrow against <em>stocks.</em></h1>
-          </header>
-          <div className="home-hero-controls">
-            <Link className="home-simulator" href="/app/simulator">Try the simulator <IconArrow /></Link>
-            <div className="home-hero-panel">
-              <p>Use mock stock tokens as collateral to borrow mUSDT. Your borrowing limit follows US market hours.</p>
-              <Link className="home-entry" href="/app/dashboard">Open the app <IconArrow /></Link>
+
+      <main id="main" tabIndex={-1}>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="wrap hero-sheet">
+            <div className="hero-copy">
+              <p className="eyebrow">Stock-backed lending on HashKey Chain Testnet</p>
+              <h1 id="hero-title">
+                <span>Borrow against tokenized stocks.</span> <em>Keep your stock exposure.</em>
+              </h1>
+              <p className="lead">
+                Loki uses Euler vaults to demonstrate lending against stock tokens on HashKey Chain Testnet. Borrowing limits are set per stock and tighten outside regular US market hours.
+              </p>
+              <div className="ctas">
+                <Link className="btn" href="/app/simplified">Try in Simplified Mode <IconArrow /></Link>
+                <Link className="text-link" href="/docs#architecture">Read the architecture <IconArrow /></Link>
+              </div>
+            </div>
+
+            <div className="market-window">
+              <figure className="market-clock" id="problem">
+                <figcaption>
+                  <strong>Trading hours</strong>
+                  <span>Weekday · US Eastern</span>
+                </figcaption>
+                <p className="sr-only">
+                  The regular US stock session runs from 9:30 a.m. to 4 p.m. Eastern on weekdays. Tokenized stocks
+                  can trade around the clock, including weekends.
+                </p>
+                <div className="clock-rows" aria-hidden="true">
+                  <span>US stocks <small>Regular session</small></span>
+                  <div className="clock-rail clock-rail-stock"><i /></div>
+                  <span>Tokenized stocks <small>24/7</small></span>
+                  <div className="clock-rail clock-rail-token"><i /></div>
+                  <div className="clock-axis">
+                    <span>00:00</span><span>09:30</span><span>16:00</span><span>24:00</span>
+                  </div>
+                </div>
+              </figure>
             </div>
           </div>
         </section>
-        <LandingSections />
+
+        <section className="wrap market-demo" id="market-status" aria-labelledby="market-status-title" tabIndex={-1}>
+          <div className="demo-heading">
+            <div>
+              <h2 id="market-status-title">How market hours change your borrowing limit</h2>
+              <p>Pick a session or drag the timeline to see how much your collateral can support. With price and debt held fixed, the health factor stays the same.</p>
+            </div>
+            <span className="demo-caption">Illustrative · US Eastern</span>
+          </div>
+          <MarketStatusExplorer />
+        </section>
+
+        <section className="wrap editorial-section" id="how" aria-labelledby="how-title" tabIndex={-1}>
+          <div className="editorial-intro">
+            <p className="eyebrow">How it works</p>
+            <h2 id="how-title">How a stock-backed USDT loan works</h2>
+            <p>
+              Lenders supply mock USDT to an Euler vault and receive vault shares. Borrowers deposit one test stock and draw from shared liquidity. The borrow hook checks eligibility, market hours, prices and the keeper heartbeat.
+            </p>
+            <figure className="collateral-figure">
+              <Image
+                src="/assets/collateral-blueprint.webp"
+                alt=""
+                width={1000}
+                height={563}
+                unoptimized
+              />
+              <figcaption>
+                <span className="collateral-asset">
+                  <TokenIcon symbol="NVDAB" />
+                  <span><strong>NVDAB</strong><small>Collateral</small></span>
+                </span>
+                <IconArrow />
+                <span className="collateral-asset">
+                  <TokenIcon symbol="USDT" />
+                  <span><strong>USDT</strong><small>Loan</small></span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+          <ol className="flow">
+            {STEPS.map((step, index) => (
+              <li key={step.title}>
+                <span className="flow-n num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="risk-section" id="risk" aria-labelledby="risk-title" tabIndex={-1}>
+          <div className="wrap editorial-section">
+            <div className="editorial-intro">
+              <p className="eyebrow">Risk design</p>
+              <h2 id="risk-title">What can change your loan limit</h2>
+              <p>
+                US stock exchanges close while tokenized shares can keep trading. A price gap at reopening, a stock split or a trading halt can change how much a position can borrow.
+              </p>
+              <Link className="text-link" href="/docs#risk">
+                Read the borrowing rules <IconArrow />
+              </Link>
+            </div>
+            <div className="risk-list">
+              {FEATURES.map((feature, index) => (
+                <details key={feature.title} open={index === 0}>
+                  <summary>
+                    <span className="risk-icon">{feature.icon}</span>
+                    <span>{feature.title}</span>
+                    <span className="disclosure-icon" aria-hidden="true" />
+                  </summary>
+                  <p>{feature.body}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="wrap project-layout">
+          <section id="roadmap" aria-labelledby="roadmap-title" tabIndex={-1}>
+            <p className="eyebrow">Roadmap</p>
+            <h2 id="roadmap-title">From hackathon deployment to wider launch</h2>
+            <ol className="roadmap">
+              {ROADMAP.map((stage) => (
+                <li className={stage.now ? "stage-now" : undefined} key={stage.tag}>
+                  <p className="stage-tag">{stage.tag}</p>
+                  <div>
+                    <h3>{stage.title}</h3>
+                    <ul>{stage.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="docs" aria-labelledby="docs-title" tabIndex={-1}>
+            <p className="eyebrow">Documentation</p>
+            <h2 id="docs-title">Read the design</h2>
+            <ul className="docs">
+              <li>
+                <Link href="/docs">
+                  <IconDoc />
+                  <span><strong>Protocol docs</strong><small>How Loki’s Euler vaults, borrowing rules and liquidation work.</small></span>
+                  <IconArrow />
+                </Link>
+              </li>
+              {DOCS.map((doc) => (
+                <li key={doc.href}>
+                  <Link href={doc.href}>
+                    <IconDoc />
+                    <span><strong>{doc.title}</strong><small>{doc.body}</small></span>
+                    <IconArrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
-      <footer className="home-footer">
-        <div className="wrap">
-          <a className="brand" href="#top" aria-label="Loki Finance, back to top"><BrandLogo /></a>
-          <Link href="/docs">Documentation <IconArrow /></Link>
+
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <a className="brand" href="#top" aria-label="Loki Finance, back to top">
+            <BrandLogo />
+          </a>
+          <p>Built with Euler Vault Kit on HashKey Chain Testnet</p>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

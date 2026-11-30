@@ -5,11 +5,12 @@ import { useRef } from "react";
 import BrandLogo from "./BrandLogo";
 import { IconArrow } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
-import "./site-nav.css";
 
 const LINKS = [
-  { href: "#markets", label: "Markets" },
+  { href: "#market-status", label: "Market hours" },
   { href: "#how", label: "How it works" },
+  { href: "#risk", label: "Risk design" },
+  { href: "#roadmap", label: "Roadmap" },
   { href: "/docs", label: "Docs" },
 ];
 
@@ -19,7 +20,7 @@ export default function SiteNav({ docs = false }: { docs?: boolean }) {
   const linkHref = (href: string) => docs && href.startsWith("#") ? `/${href}` : href;
 
   return (
-    <header className="nav loki-site-nav">
+    <header className="nav">
       <nav className="wrap nav-inner" aria-label="Primary">
         <Link className="brand" href={docs ? "/" : "#top"} aria-label={docs ? "Loki Finance home" : "Loki Finance, back to top"}>
           <BrandLogo />
@@ -56,7 +57,7 @@ export default function SiteNav({ docs = false }: { docs?: boolean }) {
               ))}
             </ul>
           </details>
-          <Link className="loki-button site-launch" href="/app/dashboard">Launch app <IconArrow /></Link>
+          <Link className="btn launch-app" href="/app">Launch App <IconArrow /></Link>
         </div>
       </nav>
     </header>
