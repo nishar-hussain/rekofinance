@@ -1,0 +1,16 @@
+[profile.default]
+solc_version = "0.8.28"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+libs = ["lib"]
+allow_paths = ["../protocol"]
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+remappings = [
+  "evk/=lib/euler/src/",
+  "ethereum-vault-connector/=lib/euler/lib/ethereum-vault-connector/src/",
+  "forge-std/=lib/euler/lib/forge-std/src/",
+  "openzeppelin-contracts/=lib/euler/lib/openzeppelin-contracts/contracts/",
+  "permit2/=lib/euler/lib/permit2/",
+  "blue/=../protocol/"
+]

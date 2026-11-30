@@ -1,0 +1,32 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #164cf2;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .nav .brand-logo-name {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 900px) {
+  .app-nav .brand-logo-name {
+    display: none;
+  }
+}
