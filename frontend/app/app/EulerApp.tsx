@@ -10,6 +10,8 @@ import { chain, deployment, evcAbi, swapAbi, vaultAbi } from "../../src/lib/eule
 
 import { formatVaultAmount as amountLabel, readEulerWorkspace } from "../../src/lib/euler/workspace";
 
+import EulerOverview from "./EulerOverview";
+
 type Mode = "overview" | "earn" | "borrow" | "leverage";
 type Action = "supply" | "withdraw" | "collateral" | "release" | "borrow" | "repay" | "leverage";
 
@@ -18,7 +20,7 @@ const actions: Record<Action, string> = {
   release: "Withdraw collateral", borrow: "Borrow mUSDT", repay: "Repay mUSDT", leverage: "Borrow and swap into collateral",
 };
 const sections: Record<Mode, string> = {
-  overview: "Euler vaults", earn: "Earn", borrow: "Borrow", leverage: "Simplified leverage",
+  overview: "Overview", earn: "Earn", borrow: "Borrow", leverage: "Simplified leverage",
 };
 export default function EulerApp({ mode }: { mode: Mode }) {
   const { address, chainId } = useAccount();
@@ -144,6 +146,11 @@ export default function EulerApp({ mode }: { mode: Mode }) {
     : mode === "leverage" ? ["collateral", "leverage", "repay", "release"]
     : ["collateral", "borrow", "repay", "release"];
 
+  if (mode === "overview") {
+    return <EulerOverview data={data} configured={!!deployment} pending={!!deployment && market.isPending}
+      failed={market.isError} connected={!!address} refresh={() => void market.refetch()} />;
+  }
+
   return (
     <main id="app-main" tabIndex={-1}>
       <section className="app-masthead">
@@ -161,9 +168,6 @@ export default function EulerApp({ mode }: { mode: Mode }) {
                 <div><dt>Liquidation health</dt><dd>{data?.health && data.health[1] > 0n ? (Number(data.health[0]) / Number(data.health[1])).toFixed(2) : "—"}</dd></div>
               </dl>
               {market.isError && <p role="alert">The Euler vault could not be read. <button type="button" onClick={() => void market.refetch()}>Retry</button></p>}
-              {mode === "overview" ? (
-                <p><Link href="/app/earn">Supply liquidity</Link> · <Link href="/app/borrow">Manage collateral and debt</Link></p>
-              ) : (
                 <form onSubmit={submit} className="app-form">
                   {mode !== "earn" && <>
                     <label>Collateral market <select disabled={busy} value={stock} onChange={event => setStock(event.target.value as StockId)}>
@@ -188,7 +192,6 @@ export default function EulerApp({ mode }: { mode: Mode }) {
                   {!address && <p>Connect your wallet from the navigation to continue.</p>}
                   <p role="status">{status} {hash && <a href={`${chain.blockExplorers.default.url}/tx/${hash}`}>View transaction</a>}</p>
                 </form>
-              )}
             </>
           )}
         </div>
