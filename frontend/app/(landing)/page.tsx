@@ -2,6 +2,7 @@ import Link from "next/link";
 import BrandLogo from "../components/BrandLogo";
 import { IconArrow } from "../components/Icons";
 import SiteNav from "../components/SiteNav";
+import LandingSections from "./LandingSections";
 import "./homepage.css";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <LandingSections />
       </main>
       <footer className="home-footer">
         <div className="wrap">
