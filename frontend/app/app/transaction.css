@@ -142,3 +142,9 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 760px) {
+  .euler-transaction-grid {
+    grid-template-columns: 1fr;
+  }
+}

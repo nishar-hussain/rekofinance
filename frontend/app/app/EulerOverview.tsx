@@ -67,23 +67,25 @@ export default function EulerOverview({ data, configured, pending, failed, conne
           <div><h2 id="euler-markets-title">Collateral markets</h2><p>Mock stock tokens and testnet borrowing limits.</p></div>
           <Link href="/docs#risk">Borrowing rules <IconArrow /></Link>
         </header>
-        <table>
-          <thead><tr><th scope="col">Market</th><th scope="col">Demo price</th><th scope="col">Borrow LTV</th><th scope="col">Borrowing</th><th scope="col"><span className="sr-only">Open market</span></th></tr></thead>
-          <tbody>
-            {STOCKS.map(stock => {
-              const market = data?.collateralMarkets.find(item => item.id === stock.id)?.data;
-              return (
-                <tr key={stock.id}>
-                  <th scope="row"><span className="euler-market-name"><TokenIcon symbol={stock.id} size={32} /><span>{stock.name}<small>m{stock.id}</small></span></span></th>
-                  <td className="loki-number">{market ? `${formatVaultAmount(market.price, 2)} mUSDT` : "—"}</td>
-                  <td className="loki-number">{market ? `${market.ltv / 100}%` : "—"}</td>
-                  <td><span className={`euler-market-state${market && market.ltv > 0 ? " available" : ""}`}>{market ? market.ltv > 0 ? "Available" : "Paused" : "Unavailable"}</span></td>
-                  <td><Link className="euler-market-link" href={`/app/borrow?market=${stock.id}`} aria-label={`Open ${stock.name} market`}><IconArrow /></Link></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="euler-market-scroll" tabIndex={0} role="region" aria-label="Collateral market table">
+          <table>
+            <thead><tr><th scope="col">Market</th><th scope="col">Demo price</th><th scope="col">Borrow LTV</th><th scope="col">Borrowing</th><th scope="col"><span className="sr-only">Open market</span></th></tr></thead>
+            <tbody>
+              {STOCKS.map(stock => {
+                const market = data?.collateralMarkets.find(item => item.id === stock.id)?.data;
+                return (
+                  <tr key={stock.id}>
+                    <th scope="row"><span className="euler-market-name"><TokenIcon symbol={stock.id} size={32} /><span>{stock.name}<small>m{stock.id}</small></span></span></th>
+                    <td className="loki-number">{market ? `${formatVaultAmount(market.price, 2)} mUSDT` : "—"}</td>
+                    <td className="loki-number">{market ? `${market.ltv / 100}%` : "—"}</td>
+                    <td><span className={`euler-market-state${market && market.ltv > 0 ? " available" : ""}`}>{market ? market.ltv > 0 ? "Available" : "Paused" : "Unavailable"}</span></td>
+                    <td><Link className="euler-market-link" href={`/app/borrow?market=${stock.id}`} aria-label={`Open ${stock.name} market`}><IconArrow /></Link></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
   );

@@ -174,3 +174,39 @@
     padding-top: 4px;
   }
 }
+
+@media (max-width: 530px) {
+  .workspace-topbar {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 7px 12px;
+  }
+
+  .workspace-topbar > div:first-child {
+    display: none;
+  }
+
+  .workspace-controls {
+    width: 100%;
+  }
+
+  .workspace-controls .workspace-network {
+    margin-right: auto;
+  }
+
+  .workspace-controls .app-wallet-control {
+    min-width: 0;
+  }
+
+  .workspace-links a {
+    gap: 5px;
+    padding-inline: 6px;
+    font-size: 0.76rem;
+  }
+
+  .workspace-links svg,
+  .workspace-nav-icon {
+    width: 15px;
+    height: 15px;
+  }
+}

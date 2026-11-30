@@ -31,3 +31,32 @@
 .loki-site-nav .site-launch {
   white-space: nowrap;
 }
+
+@media (max-width: 480px) {
+  .loki-site-nav .site-launch {
+    padding-inline: 10px;
+  }
+
+  .loki-site-nav .site-launch svg {
+    display: none;
+  }
+
+  .loki-site-nav .nav-inner {
+    gap: 8px;
+    min-height: 60px;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1160px) {
+  .loki-site-nav .nav-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .loki-site-nav .nav-links {
+    display: flex;
+  }
+
+  .loki-site-nav .mobile-nav {
+    display: none;
+  }
+}

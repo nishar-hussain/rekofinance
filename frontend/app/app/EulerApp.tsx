@@ -154,7 +154,7 @@ export default function EulerApp({ mode, initialStock = "TSLAB" }: { mode: Mode;
   }
 
   const data = market.data;
-  const selected = selected?.collateralMarkets.find(item => item.id === stock)?.data;
+  const selected = data?.collateralMarkets.find(item => item.id === stock)?.data;
   const options: Action[] = mode === "earn" ? ["supply", "withdraw"]
     : mode === "leverage" ? ["collateral", "leverage", "repay", "release"]
     : ["collateral", "borrow", "repay", "release"];

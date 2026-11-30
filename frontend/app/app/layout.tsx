@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import AppNav from "./AppNav";
 import { DemoAccountProvider } from "./DemoAccount";
 import WalletProvider from "./WalletProvider";
+import { THEME_COLORS, themeInitScript } from "../theme";
 import "../globals.css";
 import "./lending.css";
 import "../design.css";
@@ -39,7 +40,11 @@ export const viewport: Viewport = {
 
 export default function LendingLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta id="blue-theme-color" name="theme-color" content={THEME_COLORS.light} suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <WalletProvider>
           <div className={`lending-app ${instrumentSans.variable} ${instrumentSerif.variable}`}>

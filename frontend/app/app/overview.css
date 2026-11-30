@@ -247,3 +247,31 @@
   border-radius: 7px;
   color: var(--loki-accent);
 }
+
+.euler-market-scroll {
+  overflow-x: auto;
+  outline-offset: -2px;
+}
+
+.euler-markets table {
+  min-width: 530px;
+}
+
+@media (max-width: 760px) {
+  .euler-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 530px) {
+  .euler-page-header,
+  .euler-notice,
+  .euler-markets > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .euler-page-header .loki-button {
+    align-self: flex-start;
+  }
+}
