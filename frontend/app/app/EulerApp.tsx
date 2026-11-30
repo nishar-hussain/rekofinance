@@ -3,10 +3,12 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { BaseError, encodeFunctionData, erc20Abi, formatEther, isAddressEqual, maxUint256, parseEther, zeroAddress, type Address, type Hex } from "viem";
+import { BaseError, encodeFunctionData, erc20Abi, isAddressEqual, maxUint256, parseEther, zeroAddress, type Address, type Hex } from "viem";
 import { useAccount, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
-import { STOCKS, type StockId } from "../../src/lib/blue/pool";
-import { chain, deployment, evcAbi, policyAbi, swapAbi, vaultAbi } from "../../src/lib/euler/contracts";
+import { STOCK_IDS, STOCKS, type StockId } from "../../src/lib/blue/pool";
+import { chain, deployment, evcAbi, swapAbi, vaultAbi } from "../../src/lib/euler/contracts";
+
+import { formatVaultAmount as amountLabel, readEulerWorkspace } from "../../src/lib/euler/workspace";
 
 type Mode = "overview" | "earn" | "borrow" | "leverage";
 type Action = "supply" | "withdraw" | "collateral" | "release" | "borrow" | "repay" | "leverage";
@@ -18,9 +20,6 @@ const actions: Record<Action, string> = {
 const sections: Record<Mode, string> = {
   overview: "Euler vaults", earn: "Earn", borrow: "Borrow", leverage: "Simplified leverage",
 };
-const amountLabel = (value: bigint | undefined) =>
-  value === undefined ? "—" : Number(formatEther(value)).toLocaleString("en-US", { maximumFractionDigits: 6 });
-
 export default function EulerApp({ mode }: { mode: Mode }) {
   const { address, chainId } = useAccount();
   const { switchChain } = useSwitchChain();
@@ -35,36 +34,12 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
 
+  const markets = mode === "overview" ? STOCK_IDS : mode === "earn" ? [] : [stock];
   const market = useQuery({
-    queryKey: ["euler", chain.id, deployment?.debtVault, address, stock],
+    queryKey: ["euler", chain.id, deployment?.debtVault, address, markets],
     enabled: !!client && !!deployment,
     refetchInterval: 15_000,
-    async queryFn() {
-      if (!client || !deployment) throw new Error("Missing deployment.");
-      if (await client.getChainId() !== chain.id) throw new Error("The RPC is not on HashKey Chain Testnet.");
-      const { debtVault, policy, markets, stable } = deployment;
-      const [stockToken, collateralVault] = markets[stock];
-      const user = address ?? zeroAddress;
-      const vault = (address: Address) => ({ address, abi: vaultAbi }) as const;
-      const [liquidity, debt, shares, collateralShares, ltv, eligibility, walletBalance, stockBalance, marketInfo] = await Promise.all([
-        client.readContract({ ...vault(debtVault), functionName: "cash" }),
-        client.readContract({ ...vault(debtVault), functionName: "debtOf", args: [user] }),
-        client.readContract({ ...vault(debtVault), functionName: "balanceOf", args: [user] }),
-        client.readContract({ ...vault(collateralVault), functionName: "balanceOf", args: [user] }),
-        client.readContract({ address: policy, abi: policyAbi, functionName: "borrowingLtv", args: [collateralVault] }),
-        client.readContract({ address: policy, abi: policyAbi, functionName: "eligibleUntil", args: [user] }),
-        client.readContract({ address: stable, abi: erc20Abi, functionName: "balanceOf", args: [user] }),
-        client.readContract({ address: stockToken, abi: erc20Abi, functionName: "balanceOf", args: [user] }),
-        client.readContract({ address: policy, abi: policyAbi, functionName: "markets", args: [collateralVault] }),
-      ]);
-      const [supplied, collateral, health] = await Promise.all([
-        client.readContract({ ...vault(debtVault), functionName: "convertToAssets", args: [shares] }),
-        client.readContract({ ...vault(collateralVault), functionName: "convertToAssets", args: [collateralShares] }),
-        debt === 0n ? undefined : client.readContract({ ...vault(debtVault), functionName: "accountLiquidity", args: [user, true] })
-          .catch(() => undefined),
-      ]);
-      return { liquidity, debt, supplied, collateral, ltv, eligibility, walletBalance, stockBalance, price: marketInfo[1], health };
-    },
+    queryFn: () => readEulerWorkspace(client!, address, markets),
   });
 
   async function submit(event: FormEvent) {
@@ -164,6 +139,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   }
 
   const data = market.data;
+  const selected = selected?.collateralMarkets.find(item => item.id === stock)?.data;
   const options: Action[] = mode === "earn" ? ["supply", "withdraw"]
     : mode === "leverage" ? ["collateral", "leverage", "repay", "release"]
     : ["collateral", "borrow", "repay", "release"];
@@ -193,9 +169,9 @@ export default function EulerApp({ mode }: { mode: Mode }) {
                     <label>Collateral market <select disabled={busy} value={stock} onChange={event => setStock(event.target.value as StockId)}>
                       {STOCKS.map(item => <option value={item.id} key={item.id}>{item.name} · m{item.id}</option>)}
                     </select></label>
-                    <p>Collateral supplied {amountLabel(data?.collateral)} · Wallet {amountLabel(data?.stockBalance)} · Demo price {amountLabel(data?.price)} mUSDT · Borrow LTV {data ? data.ltv / 100 + "%" : "—"}</p>
-                    {data?.ltv === 0 && <p>New borrowing is paused for this market.</p>}
-                    {address && data && data.eligibility <= BigInt(Math.floor(Date.now() / 1000)) &&
+                    <p>Collateral supplied {amountLabel(selected?.collateral)} · Wallet {amountLabel(selected?.stockBalance)} · Demo price {amountLabel(selected?.price)} mUSDT · Borrow LTV {selected ? selected.ltv / 100 + "%" : "—"}</p>
+                    {selected?.ltv === 0 && <p>New borrowing is paused for this market.</p>}
+                    {address && data?.eligibility !== undefined && data.eligibility <= BigInt(Math.floor(Date.now() / 1000)) &&
                       <p>This wallet needs demo eligibility from the market administrator.</p>}
                   </>}
                   <p>Wallet mUSDT {amountLabel(data?.walletBalance)}</p>
