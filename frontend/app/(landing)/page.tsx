@@ -13,16 +13,17 @@ export default function Home() {
       <SiteNav />
       <main id="main">
         <section className="home-hero" aria-labelledby="hero-title">
-          <div className="home-hero-art" aria-hidden="true">
-            <Image src="/assets/loki-market-hero.webp" alt="" fill sizes="(max-width: 700px) 100vw, 68vw" preload />
-          </div>
-          <div className="wrap home-hero-inner">
-            <p className="loki-kicker"><span /> HashKey Chain Testnet</p>
-            <h1 id="hero-title">Borrow against<br /><em>stocks.</em></h1>
-            <p className="home-hero-lead">Use stock tokens as collateral and borrow from a shared Euler vault. Your borrowing limit follows US market hours.</p>
-            <div className="home-hero-actions">
-              <Link className="loki-button" href="/app/dashboard">Launch app <IconArrow /></Link>
-              <Link className="loki-button home-button-outline" href="/app/simulator">Try the simulator</Link>
+          <Image className="home-hero-art" src="/assets/loki-gallery.webp" alt="" fill
+            sizes="(max-width: 1450px) 100vw, 1400px" preload />
+          <header className="home-hero-heading">
+            <p className="home-hero-network">Euler vaults on HashKey Testnet</p>
+            <h1 id="hero-title">Borrow against <em>stocks.</em></h1>
+          </header>
+          <div className="home-hero-controls">
+            <Link className="home-simulator" href="/app/simulator">Try the simulator <IconArrow /></Link>
+            <div className="home-hero-panel">
+              <p>Use mock stock tokens as collateral to borrow mUSDT. Your borrowing limit follows US market hours.</p>
+              <Link className="home-entry" href="/app/dashboard">Open the app <IconArrow /></Link>
             </div>
           </div>
         </section>
