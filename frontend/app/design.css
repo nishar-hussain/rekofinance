@@ -1,0 +1,65 @@
+:root {
+  --loki-page: light-dark(#f5f6fa, #101522);
+  --loki-card: light-dark(#fff, #171e2d);
+  --loki-ink: light-dark(#18213b, #f4f6ff);
+  --loki-muted: light-dark(#57647c, #aebbd2);
+  --loki-rule: light-dark(#e3e7ef, #2c384f);
+  --loki-accent: light-dark(#2449e1, #a1b4ff);
+  --loki-action: #2850ed;
+  --loki-night: #0b1021;
+  --loki-label: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --loki-radius: 16px;
+}
+
+.loki-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--loki-action);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.loki-button:hover:not(:disabled) {
+  background: #1d3bc1;
+}
+
+.loki-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.loki-button.secondary {
+  background: var(--loki-card);
+  border-color: var(--loki-rule);
+  color: var(--loki-ink);
+}
+
+.loki-button.secondary:hover:not(:disabled) {
+  background: var(--loki-page);
+}
+
+.loki-button:focus-visible {
+  outline: 2px solid var(--loki-accent);
+  outline-offset: 4px;
+}
+
+.loki-kicker {
+  color: var(--loki-accent);
+  font: 600 0.72rem/1.4 var(--loki-label);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.loki-number {
+  font-variant-numeric: tabular-nums;
+}

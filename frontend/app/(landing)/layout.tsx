@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./blueprint.css";
+import "../design.css";
 import { THEME_COLORS, themeInitScript } from "../theme";
 
 const instrumentSans = localFont({

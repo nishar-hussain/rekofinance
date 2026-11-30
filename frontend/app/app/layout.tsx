@@ -6,6 +6,7 @@ import { DemoAccountProvider } from "./DemoAccount";
 import WalletProvider from "./WalletProvider";
 import "../globals.css";
 import "./lending.css";
+import "../design.css";
 
 const instrumentSans = localFont({
   src: "../fonts/instrument-sans.woff2",
