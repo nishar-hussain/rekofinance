@@ -44,8 +44,9 @@ export default function LendingLayout({ children }: { children: ReactNode }) {
         <WalletProvider>
           <div className={`lending-app ${instrumentSans.variable} ${instrumentSerif.variable}`}>
             <a className="skip" href="#app-main">Skip to content</a>
-            <AppNav />
-            <DemoAccountProvider>{children}</DemoAccountProvider>
+            <AppNav>
+              <DemoAccountProvider>{children}</DemoAccountProvider>
+            </AppNav>
           </div>
         </WalletProvider>
       </body>

@@ -1,0 +1,176 @@
+.workspace-shell {
+  display: grid;
+  grid-template-columns: 213px minmax(0, 1fr);
+  min-height: 100svh;
+  background: var(--loki-page);
+  color: var(--loki-ink);
+}
+
+.workspace-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  padding: 22px 15px 17px;
+  border-right: 1px solid var(--loki-rule);
+  background: var(--loki-card);
+  z-index: 4;
+}
+
+.workspace-sidebar > .brand {
+  margin: 0 3px 32px;
+}
+
+.workspace-links {
+  display: grid;
+  gap: 4px;
+}
+
+.workspace-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: var(--loki-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.workspace-links a:hover,
+.workspace-links a[aria-current="page"] {
+  background: color-mix(in srgb, var(--loki-accent) 11%, transparent);
+  color: var(--loki-accent);
+}
+
+.workspace-links svg,
+.workspace-nav-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.workspace-nav-icon {
+  background: currentColor;
+  mask: var(--workspace-icon) center / contain no-repeat;
+}
+
+.workspace-icon-coins { --workspace-icon: url("/assets/icons/coins.svg"); }
+.workspace-icon-hand-coins { --workspace-icon: url("/assets/icons/hand-coins.svg"); }
+.workspace-icon-trending-up { --workspace-icon: url("/assets/icons/trending-up.svg"); }
+
+.workspace-secondary {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--loki-rule);
+}
+
+.workspace-content {
+  min-width: 0;
+}
+
+.workspace-topbar,
+.workspace-topbar > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace-topbar {
+  justify-content: space-between;
+  min-height: 69px;
+  padding: 10px clamp(16px, 3vw, 42px);
+  border-bottom: 1px solid var(--loki-rule);
+  background: var(--loki-card);
+  font-size: 0.875rem;
+}
+
+.workspace-breadcrumb {
+  color: var(--loki-muted);
+}
+
+.workspace-breadcrumb::after {
+  margin-left: 12px;
+  content: "/";
+  opacity: 0.5;
+}
+
+.workspace-network {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--loki-rule);
+  border-radius: 6px;
+  white-space: nowrap;
+  color: var(--loki-muted);
+  font: 0.69rem/1.5 var(--loki-label);
+}
+
+.workspace-network span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--loki-accent);
+}
+
+.workspace-topbar .theme-toggle,
+.workspace-topbar .app-wallet-button {
+  border-radius: 8px;
+}
+
+.workspace-topbar .theme-toggle {
+  display: grid;
+  width: 42px;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--loki-rule);
+  background: var(--loki-card);
+  color: var(--loki-ink);
+}
+
+.workspace-topbar .theme-sun,
+[data-theme="dark"] .workspace-topbar .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .workspace-topbar .theme-sun {
+  display: block;
+}
+
+.workspace-topbar .app-wallet-button {
+  background: var(--loki-action);
+  border-color: transparent;
+  color: #fff;
+}
+
+@media (max-width: 850px) {
+  .workspace-shell {
+    display: block;
+  }
+
+  .workspace-sidebar {
+    position: static;
+    height: auto;
+    padding: 6px 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--loki-rule);
+  }
+
+  .workspace-sidebar > .brand {
+    margin: 0;
+  }
+
+  .workspace-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .workspace-secondary {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+}
