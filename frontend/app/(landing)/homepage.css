@@ -1,0 +1,115 @@
+.loki-home {
+  background: var(--loki-page);
+  color: var(--loki-ink);
+  --page-width: 1328px;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(500px, 49vw, 680px);
+  overflow: hidden;
+  color: #fff;
+  background: #090e20;
+}
+
+.home-hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 34%;
+  background: radial-gradient(ellipse at 74% 52%, #203eaf, #111b47 44%, transparent 72%);
+}
+
+.home-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #090e20 9%, rgb(9 14 32 / 95%) 30%, rgb(9 14 32 / 25%) 66%, transparent);
+}
+
+.home-hero-inner {
+  padding-block: 92px;
+}
+
+.home-hero .loki-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c5d2ff;
+}
+
+.home-hero .loki-kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fa8ff;
+  box-shadow: 0 0 13px #6489ff;
+}
+
+.home-hero h1 {
+  margin-top: 22px;
+  font-size: clamp(3.5rem, 8.9vw, 8.05rem);
+  font-weight: 620;
+  line-height: 0.87;
+  letter-spacing: -0.082em;
+}
+
+.home-hero h1 em {
+  color: #a6b7ff;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+
+.home-hero-lead {
+  max-width: 360px;
+  margin-top: 29px;
+  color: #bec9e3;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.home-hero-actions .loki-button {
+  min-height: 48px;
+}
+
+.home-button-outline {
+  border-color: #494f6d;
+  background: rgb(255 255 255 / 5%);
+}
+
+.home-button-outline:hover:not(:disabled) {
+  background: rgb(255 255 255 / 13%);
+}
+
+.home-footer {
+  border-top: 1px solid var(--loki-rule);
+}
+
+.home-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 90px;
+}
+
+.home-footer a:last-child:not(.brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--loki-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
