@@ -10,7 +10,7 @@ export const formatVaultAmount = (amount: bigint | undefined, precision = 4) =>
 export async function readEulerWorkspace(client: PublicClient, account: Address | undefined, markets: readonly StockId[]) {
   if (!deployment) throw new Error("Missing Euler deployment.");
   if (await client.getChainId() !== chain.id) throw new Error("The RPC is not on HashKey Chain Testnet.");
-  const { debtVault, policy, stable } = deployment;
+  const { debtVault, policy, stable, markets: configuredMarkets } = deployment;
   const debtContract = { address: debtVault, abi: vaultAbi } as const;
   const [liquidity, totalAssets, totalBorrows, shares, debt, eligibility, walletBalance] = await Promise.all([
     client.readContract({ ...debtContract, functionName: "cash" }),
@@ -30,7 +30,7 @@ export async function readEulerWorkspace(client: PublicClient, account: Address 
       ? client.readContract({ ...debtContract, functionName: "accountLiquidity", args: [account, true] }).catch(() => undefined)
       : undefined,
     Promise.all(markets.map(async id => {
-      const [token, address] = deployment.markets[id];
+      const [token, address] = configuredMarkets[id];
       const vault = { address, abi: vaultAbi } as const;
       try {
         const [ltv, market, collateralShares, stockBalance] = await Promise.all([
