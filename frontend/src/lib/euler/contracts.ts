@@ -25,6 +25,10 @@ export function parseDeployment(raw: string | undefined) {
 
 export const deployment = parseDeployment(process.env.NEXT_PUBLIC_EULER_DEPLOYMENT);
 export const vaultAbi = parseAbi([
+  "function interestRate() view returns (uint256)",
+  "function interestFee() view returns (uint16)",
+  "function caps() view returns (uint16,uint16)",
+  "function LTVLiquidation(address) view returns (uint16)",
   "function asset() view returns (address)",
   "function balanceOf(address) view returns (uint256)",
   "function convertToAssets(uint256) view returns (uint256)",
