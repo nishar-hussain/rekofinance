@@ -74,7 +74,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
             client.readContract({ ...vault(vaultAddress), functionName: "balanceOf", args: [user] }),
           ]);
           const deposited = await client.readContract({ ...vault(vaultAddress), functionName: "convertToAssets", args: [balance] });
-          return { ...item, price: info[1], ltv: limit, threshold, session, deposited };
+          return { ...item, price: info[1], healthySince: info[3], lastReport: info[4], ltv: limit, threshold, session, deposited };
         })),
         client.readContract({ ...vault(debtVault), functionName: "totalAssets" }),
         client.readContract({ ...vault(debtVault), functionName: "totalBorrows" }),
@@ -84,7 +84,8 @@ export default function EulerApp({ mode }: { mode: Mode }) {
       ]);
       const borrowApr = Number(rate) / 1e27 * 365.2425 * 86400 * 100;
       const utilization = totalAssets > 0n ? Number(totalBorrows) / Number(totalAssets) : 0;
-      return { liquidity, debt, supplied, collateral, ltv, eligibility, walletBalance, stockBalance, price: marketInfo[1], health,
+      const blockTime = (await client.getBlock()).timestamp;
+      return { blockTime, liquidity, debt, supplied, collateral, ltv, eligibility, walletBalance, stockBalance, price: marketInfo[1], health,
         rows, totalAssets, totalBorrows, borrowApr, supplyApr: borrowApr * utilization * (1 - fee / 10000), utilization, caps };
 
     },
@@ -126,7 +127,13 @@ export default function EulerApp({ mode }: { mode: Mode }) {
       if (action === "supply" || action === "collateral") {
         const isSupply = action === "supply";
         const target = isSupply ? debtVault : collateral;
-        await approve(isSupply ? stable : stockToken, target, amount);
+        const token = isSupply ? stable : stockToken;
+        const symbol = isSupply ? "mUSDT" : `m${stock}`;
+        const balance = await client.readContract({ address: token, abi: erc20Abi, functionName: "balanceOf", args: [address] });
+        if (amount > balance) {
+          throw new Error(`Your connected wallet holds ${amountLabel(balance)} ${symbol}. Select the token you own or enter a smaller amount.`);
+        }
+        await approve(token, target, amount);
         await send(target, encodeFunctionData({ abi: vaultAbi, functionName: "deposit", args: [amount, address] }), actions[action]);
       } else if (action === "withdraw" || action === "release") {
         await send(action === "withdraw" ? debtVault : collateral,
@@ -144,6 +151,14 @@ export default function EulerApp({ mode }: { mode: Mode }) {
           abi: vaultAbi, functionName: "repay", args: [fullRepayment ? maxUint256 : amount, address],
         }), actions[action]);
       } else {
+        const [expiry, currentLtv, block] = await Promise.all([
+          client.readContract({ address: deployment.policy, abi: policyAbi, functionName: "eligibleUntil", args: [address] }),
+          client.readContract({ address: deployment.policy, abi: policyAbi, functionName: "borrowingLtv", args: [collateral] }),
+          client.getBlock(),
+        ]);
+        if (expiry <= block.timestamp) throw new Error("This wallet needs active demo borrowing eligibility from the administrator.");
+        if (currentLtv === 0) throw new Error("Borrowing is paused. The market needs healthy keeper reports for 30 continuous minutes. Collateral deposits and repayments remain available.");
+        if (borrowBlock) throw new Error(borrowBlock);
         const item = (targetContract: Address, data: Hex) => ({
           targetContract, data, value: 0n, onBehalfOfAccount: targetContract === evc ? zeroAddress : address,
         });
@@ -205,6 +220,30 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   const sessionNames = ["Open", "Extended", "Overnight", "Weekend", "Halted", "Corporate action"];
   const changeAction = (next: Action) => { setAction(next); setInput(""); setRepayAll(false); setStatus(""); setHash(undefined); };
   const chooseStock = (next: StockId) => { setStock(next); setInput(""); setStatus(""); setHash(undefined); };
+  const supplying = action === "supply" || action === "collateral";
+  const supplyBalance = action === "collateral" ? data?.stockBalance : data?.walletBalance;
+  let supplyBalanceError = "";
+  if (address && supplying && supplyBalance !== undefined) {
+    if (supplyBalance === 0n) supplyBalanceError = `Your wallet holds no ${unit}. ${action === "collateral" ? "Select the stock token you own from the collateral table." : "You need mUSDT in your wallet to supply this vault."}`;
+    else if (/^\d{1,35}(\.\d{1,18})?$/.test(input) && parseEther(input) > supplyBalance) supplyBalanceError = `You have ${amountLabel(supplyBalance)} ${unit}. Enter a smaller amount or use Max.`;
+  }
+  const borrowing = action === "borrow" || action === "leverage";
+  let marketBlock = "";
+  if (data && selected && data.ltv === 0) {
+    if (selected.session >= 4) marketBlock = "Borrowing is paused by the market session. Deposits and repayments remain available.";
+    else if (selected.lastReport === 0n) marketBlock = "Waiting for healthy keeper reports. Borrowing opens after 30 continuous minutes of healthy reports.";
+    else if (data.blockTime - selected.lastReport >= 600n) marketBlock = "Keeper reports are stale. Restart the keeper and allow 30 minutes of healthy reports.";
+    else if (data.blockTime - selected.healthySince < 1800n) marketBlock = `Keeper recovery in progress. About ${Math.ceil(Number(1800n - (data.blockTime - selected.healthySince)) / 60)} minutes remain before borrowing can open. Keep the keeper running.`;
+    else marketBlock = "Borrowing is paused by the market policy. Wait for the next healthy keeper report.";
+  }
+  let borrowBlock = "";
+  if (address && borrowing && data) {
+    if (data.eligibility <= data.blockTime) borrowBlock = "This wallet needs active demo borrowing eligibility from the administrator.";
+    else if (marketBlock) borrowBlock = marketBlock;
+    else if (data.collateral === 0n) borrowBlock = "Supply this stock as collateral before borrowing.";
+    else if (available === 0n) borrowBlock = "No borrowing capacity is available for this position.";
+    else if (available !== undefined && /^\d{1,35}(\.\d{1,18})?$/.test(input) && parseEther(input) > available) borrowBlock = `Amount exceeds your current borrowing capacity of ${amountLabel(available)} mUSDT.`;
+  }
   const maxAmount = () => { if (available !== undefined) { setInput(formatEther(available)); if (action === "repay" && data && data.walletBalance >= data.debt) setRepayAll(true); } };
   const riskDetails = <dl className={styles.details}>
     <div><dt>Pool liquidity</dt><dd>{amountLabel(data?.liquidity)} mUSDT</dd></div>
@@ -247,15 +286,15 @@ export default function EulerApp({ mode }: { mode: Mode }) {
           <form onSubmit={submit} className={styles.ticket} aria-busy={busy}>
             <header className={styles.ticketHead}><span className={styles.asset}><TokenIcon symbol={earn ? "USDT" : stock} size={36} /><strong>{earn ? "mUSDT pool" : `m${stock} / mUSDT`}</strong></span><span className={styles.apr}>{earn ? "Supply APR" : "Borrow APR"}<strong>{data ? (earn ? data.supplyApr : data.borrowApr).toFixed(2) + "%" : "—"}</strong></span></header>
             <div className={styles.body}>
-              {!earn && data?.ltv === 0 && <div className={styles.notice}><strong>New borrowing is paused.</strong> Market and keeper checks must pass. Collateral deposits and repayments remain available.</div>}
+              {!earn && data?.ltv === 0 && <div className={styles.notice}><strong>New borrowing is paused.</strong> {marketBlock}</div>}
               {address && data && data.eligibility <= BigInt(Math.floor(Date.now() / 1000)) && !earn && <div className={styles.notice}>This wallet needs demo eligibility from the market administrator.</div>}
               <div className={styles.tabs} role="group" aria-label="Transaction action">{options.map(option => <button type="button" key={option} disabled={busy} aria-pressed={action === option} onClick={() => changeAction(option)}>{tabNames[option]}</button>)}</div>
               <div className={styles.amountHeading}><label htmlFor="euler-amount">Amount</label><span>{personal(available)} {unit} available</span></div>
-              <div className={styles.amountBox}><input id="euler-amount" inputMode="decimal" autoComplete="off" placeholder="0.00" value={input} disabled={busy || (action === "repay" && repayAll)} onChange={event => setInput(event.target.value)} aria-describedby="amount-help" /><span>{unit}</span><button type="button" onClick={maxAmount} disabled={!address || busy || available === undefined}>Max</button></div>
+              <div className={styles.amountBox}><input id="euler-amount" inputMode="decimal" autoComplete="off" placeholder="0.00" value={input} disabled={busy || (action === "repay" && repayAll)} onChange={event => setInput(event.target.value)} aria-describedby="amount-help" /><span>{unit}</span><button type="button" onClick={maxAmount} disabled={!address || busy || available === undefined || (borrowing && !!marketBlock)}>Max</button></div>
               {action === "repay" && <label className={styles.checkbox}><input type="checkbox" checked={repayAll} disabled={busy} onChange={event => setRepayAll(event.target.checked)} />Repay all accrued debt</label>}
-              <p id="amount-help" className={styles.help}>{!address ? "Connect your wallet to view balances and continue." : action === "release" && data && data.debt > 0n ? "Repay all debt before withdrawing collateral." : action === "borrow" ? "Supply stock collateral first, then borrow mUSDT." : action === "leverage" ? "Borrow mUSDT, swap it into this stock, and deposit the purchased collateral." : action === "repay" ? "Repay all includes interest accrued up to repayment." : `Enter the amount of ${unit} to ${tabNames[action].toLowerCase()}.`}</p>
+              <p id="amount-help" className={styles.help}>{supplyBalanceError || borrowBlock || (!address ? "Connect your wallet to view balances and continue." : action === "release" && data && data.debt > 0n ? "Repay all debt before withdrawing collateral." : action === "borrow" ? "Supply stock collateral first, then borrow mUSDT." : action === "leverage" ? "Borrow mUSDT, swap it into this stock, and deposit the purchased collateral." : action === "repay" ? "Repay all includes interest accrued up to repayment." : `Enter the amount of ${unit} to ${tabNames[action].toLowerCase()}.`)}</p>
               <div className={styles.position}><p>CURRENT POSITION</p><dl className={styles.details}>{earn ? <><div><dt>Your supplied mUSDT</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet mUSDT</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Selected collateral · mUSDT value</dt><dd>{personal(collateralValue)}</dd></div><div><dt>Borrow limit · {data ? data.ltv / 100 : "—"}% LTV</dt><dd>{address && data ? amountLabel(limit) : "—"} mUSDT</dd></div><div><dt>Debt (mUSDT)</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></>}</dl></div>
-              {address && chainId !== chain.id ? <button className={styles.submit} type="button" onClick={() => switchChain({ chainId: chain.id })}>Switch to HashKey Testnet</button> : <button className={styles.submit} type="submit" disabled={!address || !wallet || busy || !data || market.isError}>{busy ? "Transaction in progress…" : actions[action]}</button>}
+              {address && chainId !== chain.id ? <button className={styles.submit} type="button" onClick={() => switchChain({ chainId: chain.id })}>Switch to HashKey Testnet</button> : <button className={styles.submit} type="submit" disabled={!address || !wallet || busy || !data || market.isError || !!supplyBalanceError || !!borrowBlock}>{busy ? "Transaction in progress…" : actions[action]}</button>}
               <div role="status" className={styles.status}>{status} {hash && <a href={`${chain.blockExplorers.default.url}/tx/${hash}`}>View transaction</a>}</div>
               <details className={styles.disclosure}><summary>{earn ? "Pool details" : "Risk and market details"}</summary>{riskDetails}<p>Mock assets and synthetic prices. Rates are variable. Borrow limits also depend on eligibility and shared vault capacity.</p><a href={`${chain.blockExplorers.default.url}/address/${deployment.debtVault}`} target="_blank" rel="noreferrer">View vault on HashKey Explorer</a></details>
             </div>
