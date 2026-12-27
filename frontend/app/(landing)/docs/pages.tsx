@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Which network does Reko use?",
-    a: "The wallet workspace runs on Ink Sepolia, chain ID 763373. Gas is paid in testnet ETH. The network page lists the wallet setup.",
+    a: "The wallet workspace runs on Ink, chain ID 763373. Gas is paid in testnet ETH. The network page lists the wallet setup.",
   },
   {
     q: "Is there a minimum borrow size?",
@@ -274,12 +274,12 @@ export const GUIDE_PAGES: GuidePage[] = [
       {
         id: "product-network",
         title: "Product network",
-        body: <p>Reko Finance runs on Ink Sepolia. Ink Sepolia uses chain ID 763373 and ETH for gas.</p>,
+        body: <p>Reko Finance runs on Ink. Ink uses chain ID 763373 and ETH for gas.</p>,
       },
       {
         id: "workspace",
         title: "Current workspace",
-        body: <p>The wallet workspace targets Ink Sepolia. Connect the wallet to Ink Sepolia before supplying or borrowing. The explorer is explorer-sepolia.inkonchain.com.</p>,
+        body: <p>The wallet workspace targets Ink. Connect the wallet to Ink before supplying or borrowing. The explorer is explorer-sepolia.inkonchain.com.</p>,
       },
       {
         id: "actions",

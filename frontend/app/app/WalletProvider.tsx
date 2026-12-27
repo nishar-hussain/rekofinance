@@ -21,7 +21,7 @@ const config = createConfig({
       showQrModal: false,
       metadata: {
         name: "Reko Finance",
-        description: "Euler lending on Ink Sepolia",
+        description: "Euler lending on Ink",
         url: appUrl,
         icons: [new URL("/brand/reko-icon.png", appUrl).href],
       },
@@ -47,7 +47,7 @@ const theme = {
 };
 
 const options = {
-  disclaimer: "The Euler workspace uses mock assets on Ink Sepolia.",
+  disclaimer: "The Euler workspace uses mock assets on Ink.",
   hideBalance: true,
 };
 

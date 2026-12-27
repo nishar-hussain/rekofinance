@@ -74,7 +74,7 @@ export default function LitepaperPage() {
           </p>
           <div className="lp-meta">
             <span>Version 1.0</span>
-            <span>Live on Ink Sepolia</span>
+            <span>Live on Ink</span>
             <span>Formal model included</span>
           </div>
 
@@ -161,7 +161,7 @@ await vault.write.borrow([amount, account]);`}</pre>
             </table>
             <blockquote>The workspace shows the position. The vaults hold the collateral and the debt.</blockquote>
             <p>
-              The workspace runs on Ink Sepolia. Wallet setup, chain ID 763373, and the deployed vaults are described in the documentation.
+              The workspace runs on Ink. Wallet setup, chain ID 763373, and the deployed vaults are described in the documentation.
             </p>
           </Section>
 

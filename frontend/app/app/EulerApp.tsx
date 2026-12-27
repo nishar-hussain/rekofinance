@@ -46,7 +46,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
     refetchInterval: 15_000,
     async queryFn() {
       if (!client || !deployment) throw new Error("Missing deployment.");
-      if (await client.getChainId() !== chain.id) throw new Error("The RPC is not on Ink Sepolia.");
+      if (await client.getChainId() !== chain.id) throw new Error("The RPC is not on Ink.");
       const { debtVault, policy, markets, stable, calendar } = deployment;
       const selectedMarket = markets[stock];
       if (!selectedMarket) throw new Error("Selected stock is not listed.");
@@ -297,7 +297,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
 
   if (overview) return <main id="app-main" tabIndex={-1} className={styles.dashboard} data-dashboard="">
     <section className={styles.dashHero}><div className="wrap">
-      <p className={styles.dashEyebrow}>YOUR POSITION · INK SEPOLIA</p>
+      <p className={styles.dashEyebrow}>YOUR POSITION · INK</p>
       <div className={styles.dashHead}>
         <div>
           <h1>Your dashboard.</h1>
@@ -333,7 +333,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
           </section>
         </div>
       </>}
-      <p className={styles.dashFoot}>Live on Ink Sepolia. Stock prices are mock testnet quotes. Borrowing uses USDC.</p>
+      <p className={styles.dashFoot}>Live on Ink. Stock prices are mock testnet quotes. Borrowing uses USDC.</p>
     </div>
   </main>;
 
@@ -389,14 +389,14 @@ export default function EulerApp({ mode }: { mode: Mode }) {
               {action === "repay" && <label className={styles.checkbox}><input type="checkbox" checked={repayAll} disabled={busy} onChange={event => setRepayAll(event.target.checked)} />Repay all accrued debt</label>}
               <p id="amount-help" className={styles.help}>{supplyBalanceError || borrowBlock || (!address ? "Connect your wallet to view balances and continue." : action === "release" && data && data.debt > 0n ? "Repay all debt before withdrawing collateral." : action === "borrow" ? "Supply stock collateral first, then borrow USDC." : action === "leverage" ? "Borrow USDC, swap it into this stock, and deposit the purchased collateral." : action === "repay" ? "Repay all includes interest accrued up to repayment." : `Enter the amount of ${unit} to ${tabNames[action].toLowerCase()}.`)}</p>
               <div className={styles.position}><p>CURRENT POSITION</p><dl className={styles.details}>{earn ? <><div><dt>Your supplied USDC</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet USDC</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Selected collateral · USDC value</dt><dd>{personal(collateralValue)}</dd></div><div><dt>Borrow limit · {data ? data.ltv / 100 : "—"}% LTV</dt><dd>{address && data ? amountLabel(limit) : "—"} USDC</dd></div><div><dt>Debt (USDC)</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></>}</dl></div>
-              {address && chainId !== chain.id ? <button className={styles.submit} type="button" onClick={() => switchChain({ chainId: chain.id })}>Switch to Ink Sepolia</button> : <button className={styles.submit} type="submit" disabled={!address || !wallet || busy || !data || market.isError || !!supplyBalanceError || !!borrowBlock}>{busy ? "Transaction in progress…" : actions[action]}</button>}
+              {address && chainId !== chain.id ? <button className={styles.submit} type="button" onClick={() => switchChain({ chainId: chain.id })}>Switch to Ink</button> : <button className={styles.submit} type="submit" disabled={!address || !wallet || busy || !data || market.isError || !!supplyBalanceError || !!borrowBlock}>{busy ? "Transaction in progress…" : actions[action]}</button>}
               <div role="status" className={styles.status}>{status} {hash && <a href={`${chain.blockExplorers.default.url}/tx/${hash}`}>View transaction</a>}</div>
-              <details className={styles.disclosure}><summary>{earn ? "Pool details" : "Risk and market details"}</summary>{riskDetails}<p>Stock tokens and prices are synthetic. The debt asset is Ink Sepolia USDC. Rates are variable. Borrow limits also depend on eligibility and shared vault capacity.</p><a href={`${chain.blockExplorers.default.url}/address/${deployment.debtVault}`} target="_blank" rel="noreferrer">View vault on Ink Explorer</a></details>
+              <details className={styles.disclosure}><summary>{earn ? "Pool details" : "Risk and market details"}</summary>{riskDetails}<p>Stock tokens and prices are synthetic. The debt asset is Ink USDC. Rates are variable. Borrow limits also depend on eligibility and shared vault capacity.</p><a href={`${chain.blockExplorers.default.url}/address/${deployment.debtVault}`} target="_blank" rel="noreferrer">View vault on Ink Explorer</a></details>
             </div>
           </form>
         </div>
       </>}
-      <p className={styles.footer}>Demo market on Ink Sepolia using Euler vaults. Tokens and prices are synthetic. Transactions use testnet ETH. <Link href="/app/simulator">Open the simulator.</Link></p>
+      <p className={styles.footer}>Demo market on Ink using Euler vaults. Tokens and prices are synthetic. Transactions use testnet ETH. <Link href="/app/simulator">Open the simulator.</Link></p>
     </div>
   </main>;
 }

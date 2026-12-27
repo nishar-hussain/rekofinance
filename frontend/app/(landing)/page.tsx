@@ -19,11 +19,11 @@ import { LANDING_STOCKS } from "./landing-markets";
 const QUESTIONS = [
   {
     q: "What does Reko Finance actually do?",
-    a: "Reko lets a wallet post one stock as collateral and borrow USDC from a shared Euler vault on Ink Sepolia. Borrowing limits follow the stock and the US market session.",
+    a: "Reko lets a wallet post one stock as collateral and borrow USDC from a shared Euler vault on Ink. Borrowing limits follow the stock and the US market session.",
   },
   {
     q: "Do I need a wallet?",
-    a: "Yes. Supply, borrow, repay and withdraw are wallet transactions on Ink Sepolia. Gas is paid in ETH. The landing demo does not send a transaction.",
+    a: "Yes. Supply, borrow, repay and withdraw are wallet transactions on Ink. Gas is paid in ETH. The landing demo does not send a transaction.",
   },
   {
     q: "Can I use more than one stock as collateral?",
@@ -38,8 +38,8 @@ const QUESTIONS = [
     a: "Collateral stays locked while any debt remains. Repay the loan in full, then withdraw the stock shares from the collateral vault.",
   },
   {
-    q: "Is this live on Ink Sepolia?",
-    a: "Yes. Reko Finance is live on Ink Sepolia. Borrowers post stock collateral and draw USDC from the shared vault.",
+    q: "Is this live on Ink?",
+    a: "Yes. Reko Finance is live on Ink. Borrowers post stock collateral and draw USDC from the shared vault.",
   },
 ];
 
@@ -75,7 +75,7 @@ export default function Home() {
               <br />
               Draw USDC from a shared vault.
               <br />
-              Live on Ink Sepolia.
+              Live on Ink.
             </p>
             <Link className="ll-button-white" href="/app">
               Open your workspace <IconArrowUpRight size={20} />
@@ -86,7 +86,7 @@ export default function Home() {
             <a href="#manifesto" aria-label="Discover Reko Finance">
               <IconArrowDown size={18} />
             </a>
-            <span className="ll-mono">LIVE ON INK SEPOLIA ↗</span>
+            <span className="ll-mono">LIVE ON INK ↗</span>
           </div>
         </section>
 
@@ -164,7 +164,7 @@ export default function Home() {
             </h2>
             <div>
               <p>
-                Supply a stock, borrow USDC, and repay from the same workspace. Live on Ink Sepolia. All in one place.
+                Supply a stock, borrow USDC, and repay from the same workspace. Live on Ink. All in one place.
               </p>
               <Link className="ll-light-link" href="/app/borrow">
                 Build your position <IconArrowUpRight size={17} />
@@ -328,7 +328,7 @@ export default function Home() {
                 Across your stack.
               </h2>
               <p>
-                Start with the Ink Sepolia workspace. Read vault state with viem. Keep the same Euler debt and collateral model wherever the product goes.
+                Start with the Ink workspace. Read vault state with viem. Keep the same Euler debt and collateral model wherever the product goes.
               </p>
               <div className="ll-developer-links">
                 <Link className="ll-text-link" href="/docs/architecture">
@@ -339,7 +339,7 @@ export default function Home() {
                 </Link>
               </div>
               <p className="ll-small-note">
-                Reko Finance is live on Ink Sepolia. See the docs for wallet setup.
+                Reko Finance is live on Ink. See the docs for wallet setup.
               </p>
             </div>
             <IntegrationCode />
@@ -374,7 +374,7 @@ export default function Home() {
         <footer className="ll-footer">
           <div className="ll-footer-top">
             <span className="ll-mono">THE NEXT CHAPTER IS YOURS.</span>
-            <span className="ll-mono">REKO / LIVE ON INK SEPOLIA</span>
+            <span className="ll-mono">REKO / LIVE ON INK</span>
           </div>
           <div className="ll-footer-cta">
             <h2>

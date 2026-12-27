@@ -27,7 +27,7 @@ const TOUR = [
   {
     label: "03 / REPAY",
     title: "Every repay has a clear result.",
-    body: "Repay the sample debt to unlock the collateral. Real vault actions need a wallet on Ink Sepolia and ETH for gas.",
+    body: "Repay the sample debt to unlock the collateral. Real vault actions need a wallet on Ink and ETH for gas.",
   },
 ];
 

@@ -11,7 +11,7 @@ const featured = FEATURED.map((id) => {
   return stock;
 });
 
-const FACTS = ["Ink Sepolia", "USDC vault", "52 stocks", "Session limits"];
+const FACTS = ["Ink", "USDC vault", "52 stocks", "Session limits"];
 
 export default function MarketsStrip() {
   return (
@@ -25,7 +25,7 @@ export default function MarketsStrip() {
             One USDC vault.
           </h2>
           <p className="ll-markets-lead">
-            Post one listed stock, keep the exposure, and draw USDC from the shared vault on Ink Sepolia.
+            Post one listed stock, keep the exposure, and draw USDC from the shared vault on Ink.
           </p>
           <p>
             Each account uses one collateral stock at a time. Borrowing limits follow that stock and the US market session. Prices on this page are mock testnet quotes.

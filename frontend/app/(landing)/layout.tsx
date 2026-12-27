@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   icons: { icon: "/brand/reko-icon.png", apple: "/brand/reko-icon.png" },
   title: "Reko Finance — Lending, on your terms",
   description:
-    "Borrow USDC against tokenized stocks on Ink Sepolia. Keep your stock exposure while session limits follow US market hours.",
+    "Borrow USDC against tokenized stocks on Ink. Keep your stock exposure while session limits follow US market hours.",
 };
 
 export const viewport: Viewport = {
