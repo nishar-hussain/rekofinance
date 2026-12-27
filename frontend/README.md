@@ -1,4 +1,4 @@
-# Loki Finance frontend
+# Reko Finance frontend
 
 > **Current wallet workspace** uses Euler on HashKey Chain Testnet. See the [Euler build, deployment and frontend setup](../euler/README.md). The BNB app instructions below document the previous version.
 
