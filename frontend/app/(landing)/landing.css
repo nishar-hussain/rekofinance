@@ -734,7 +734,6 @@ body:has(.loki-landing) {
 
 .ll-markets,
 .ll-sessions { padding: 42px 54px 72px; background: var(--cream); }
-.ll-markets-intro,
 .ll-sessions-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -742,51 +741,97 @@ body:has(.loki-landing) {
   padding-top: 56px;
   align-items: end;
 }
-.ll-markets-intro p,
 .ll-sessions-grid > div > p {
   font-size: 15px;
   line-height: 1.7;
   max-width: 340px;
   color: #626c82;
 }
-.ll-market-grid {
+.ll-markets-split {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 36px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 56px;
+  align-items: center;
+  padding-top: 28px;
 }
-.ll-market-card {
+.ll-markets-copy .ll-mono { color: var(--cobalt); }
+.ll-markets-copy h2 { margin-top: 18px; }
+.ll-markets-lead {
+  margin-top: 22px;
+  max-width: 420px;
+  color: var(--cobalt);
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.ll-markets-copy > p:not(.ll-markets-lead) {
+  margin-top: 16px;
+  max-width: 440px;
+  color: #626c82;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.ll-markets-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-markets-facts li {
   border: 1px solid #1d243322;
   background: #fffdf8;
-  padding: 18px 16px 16px;
-  min-height: 168px;
+  padding: 8px 12px;
+  font: 11px ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  color: #3d4658;
 }
-.ll-market-top {
+.ll-markets-board {
+  border: 1px solid #1d243322;
+  background: #fffdf8;
+  padding: 18px;
+}
+.ll-markets-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ll-markets-list li {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+.ll-markets-list strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ll-markets-list small {
+  display: block;
+  margin-top: 2px;
+  color: #6a746a;
+  font-size: 12px;
+}
+.loki-landing .ll-markets-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-top: 16px;
+  min-height: 48px;
+  background: var(--cobalt);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
 }
-.ll-market-card strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: -0.5px;
-}
-.ll-market-card > span { display: block; margin-top: 6px; font: 10px ui-monospace, monospace; color: #6a746a; }
-.ll-market-card em {
-  display: block;
-  margin-top: 14px;
-  font-style: normal;
-  font-size: 13px;
-  color: var(--cobalt);
-}
-.ll-market-debt { background: var(--cobalt); color: white; border-color: var(--cobalt); }
-.ll-market-debt > span,
-.ll-market-debt em,
-.ll-market-debt .ll-mono { color: #d6def4; }
+.loki-landing .ll-markets-cta:hover { opacity: 0.88; color: #fff; }
 
 .ll-sessions-grid { align-items: start; }
 .ll-session-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -1004,7 +1049,7 @@ body:has(.loki-landing) {
   .ll-markets,
   .ll-product,
   .ll-sessions { padding-left: 32px; padding-right: 32px; }
-  .ll-markets-intro,
+  .ll-markets-split,
   .ll-sessions-grid { gap: 28px; }
   .ll-stock-picks { grid-template-columns: repeat(3, 1fr); }
   .ll-manifesto-grid { gap: 30px; padding: 65px 0; }
@@ -1062,9 +1107,10 @@ body:has(.loki-landing) {
   .ll-markets,
   .ll-product,
   .ll-sessions { padding: 28px 22px 45px; }
-  .ll-markets-intro,
+  .ll-markets-split,
   .ll-sessions-grid { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
-  .ll-market-grid { grid-template-columns: 1fr 1fr; }
+  .ll-markets-list { grid-template-columns: 1fr 1fr; }
+  .ll-markets-lead { font-size: 16px; }
   .ll-session-example { grid-template-columns: 1fr; }
   .ll-stock-picks { grid-template-columns: repeat(2, 1fr); }
   .loki-landing h2 { font-size: clamp(40px, 10vw, 62px); letter-spacing: -0.055em; }

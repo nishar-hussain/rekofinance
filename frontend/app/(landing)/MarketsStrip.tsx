@@ -1,43 +1,57 @@
+import Link from "next/link";
 import LandingToken from "./LandingToken";
-import Sparkline from "./Sparkline";
-import { LANDING_STOCKS } from "./landing-markets";
+import { IconArrowRight } from "./LandingIcons";
+import { STOCKS } from "../../src/lib/euler/stocks";
+
+const FEATURED = ["TSLAB", "META", "NVDAB", "GOOGL", "AAPLB", "AMZN", "MSFT", "NFLX", "QQQB", "MCD", "SPCXB", "JPM"] as const;
+
+const featured = FEATURED.map((id) => {
+  const stock = STOCKS.find((item) => item.id === id);
+  if (!stock) throw new Error(`Missing landing stock ${id}.`);
+  return stock;
+});
+
+const FACTS = ["Ink Sepolia", "USDC vault", "52 stocks", "Session limits"];
 
 export default function MarketsStrip() {
   return (
     <section data-reveal="true" id="markets" className="ll-markets">
-      <div className="ll-section-label">
-        <span className="ll-mono">THE COLLATERAL SET</span>
-        <span className="ll-mono">STOCK COLLATERAL · ONE USDC VAULT</span>
-      </div>
-      <div className="ll-markets-intro">
-        <h2>
-          Pick a stock.
-          <br />
-          Keep the exposure.
-        </h2>
-        <p>Each account posts one stock. Prices below are illustrative figures for the landing preview.</p>
-      </div>
-      <div className="ll-market-grid">
-        {LANDING_STOCKS.map((stock) => (
-          <article key={stock.id} className="ll-market-card">
-            <div className="ll-market-top">
-              <LandingToken symbol={stock.id} size={40} />
-              <Sparkline values={stock.spark} />
-            </div>
-            <strong>{stock.name}</strong>
-            <span>{stock.symbol}</span>
-            <em>${stock.price.toFixed(2)}</em>
-          </article>
-        ))}
-        <article className="ll-market-card ll-market-debt">
-          <div className="ll-market-top">
-            <LandingToken symbol="USDC" size={40} />
-            <span className="ll-mono">SHARED LIQUIDITY</span>
-          </div>
-          <strong>USDC</strong>
-          <span>Debt vault</span>
-          <em>Borrow asset</em>
-        </article>
+      <div className="ll-markets-split">
+        <div className="ll-markets-copy">
+          <p className="ll-mono">WHAT ARE THE MARKETS?</p>
+          <h2>
+            Stock collateral.
+            <br />
+            One USDC vault.
+          </h2>
+          <p className="ll-markets-lead">
+            Post one listed stock, keep the exposure, and draw USDC from the shared vault on Ink Sepolia.
+          </p>
+          <p>
+            Each account uses one collateral stock at a time. Borrowing limits follow that stock and the US market session. Prices on this page are mock testnet quotes.
+          </p>
+          <ul className="ll-markets-facts">
+            {FACTS.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="ll-markets-board">
+          <ul className="ll-markets-list">
+            {featured.map((stock) => (
+              <li key={stock.id}>
+                <LandingToken symbol={stock.id} size={40} />
+                <span>
+                  <strong>{stock.ticker}</strong>
+                  <small>{stock.name}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link className="ll-markets-cta" href="/app/borrow">
+            Explore all markets <IconArrowRight size={18} />
+          </Link>
+        </div>
       </div>
     </section>
   );
