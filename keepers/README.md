@@ -1,6 +1,6 @@
 # Blue keepers
 
-> **Current HashKey keeper.** Run `pnpm euler-keeper` using the [Euler setup](../euler/README.md#frontend-and-keeper). The BNB keepers below are for the previous deployment.
+> **Current Ink Sepolia keeper.** Run `pnpm euler-keeper` using the [Euler setup](../euler/README.md#frontend-and-keeper). The BNB keepers below are for the previous deployment.
 
 ## BNB Mainnet keeper and eligibility service
 

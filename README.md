@@ -2,7 +2,7 @@
 
 # Loki Finance
 
-> **Current workspace** uses Euler Vault Kit on HashKey Chain Testnet. See the [migration plan and setup](euler/README.md). The BNB Chain and Aave design below documents the previous version.
+> **Current workspace** uses Euler Vault Kit on Ink Sepolia. See the [migration plan and setup](euler/README.md). The BNB Chain and Aave design below documents the previous version.
 
 **Lending against tokenized US stocks on BNB Chain, with borrowing rules that know when the stock market is open.**
 

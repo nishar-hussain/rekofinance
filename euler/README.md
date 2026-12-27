@@ -1,6 +1,6 @@
-# Loki Finance on HashKey
+# Reko Finance on Ink Sepolia
 
-The current application targets **HashKey Chain Testnet (133)**. It deploys a dedicated Euler Vault Kit factory, Ethereum Vault Connector (EVC), one mUSDT liability vault and five mock stock collateral vaults. The public Euler registry lists neither HashKey network. [Euler deployments](https://docs.euler.finance/build/contract-addresses/) · [HashKey network settings](https://docs.hskchain.net/docs/Build-on-HashKey-Chain/network-info)
+The current application targets **Ink Sepolia (763373)**. It deploys a dedicated Euler Vault Kit factory, Ethereum Vault Connector (EVC), one USDT liability vault and five mock stock collateral vaults. The public Euler registry is not used for this deployment. [Ink network settings](https://docs.inkonchain.com/general/network-information)
 
 ## Migration plan and implementation
 
@@ -18,7 +18,7 @@ From the repository root, install Foundry and fetch pinned upstream sources:
 git clone --branch v1.0.2 --depth 1 https://github.com/euler-xyz/euler-vault-kit.git euler/lib/euler
 git -C euler/lib/euler submodule update --init --depth 1
 forge test --root euler
-anvil --chain-id 133 --port 18545
+anvil --chain-id 763373 --port 18545
 ```
 
 In a separate shell:
@@ -32,21 +32,19 @@ forge script script/Deploy.s.sol:DeployEuler --rpc-url http://127.0.0.1:18545 \
   --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --unlocked --broadcast --slow
 ```
 
-The listed wallets are Anvil's local fixtures. For public testnet use a funded deployer with a keystore, its matching sender and your own role addresses. Use the official testnet RPC. Keep deployment manifests from local Anvil separate from public testnet manifests. The recipient receives mock tokens and seven days of demo eligibility. The deployment script accepts chain ID 133.
+The listed wallets are Anvil's local fixtures. For Ink Sepolia use a funded deployer with a keystore, its matching sender and your own role addresses. Use the official Ink Sepolia RPC, `https://rpc-gel-sepolia.inkonchain.com`. Keep deployment manifests from local Anvil separate from the public testnet manifest. The recipient receives mock tokens and seven days of demo eligibility. The deployment script accepts chain ID 763373, and chain ID 133 only for a local rehearsal.
 
 ### Frontend and keeper
 
 ```sh
 cd frontend
 npm ci
-export NEXT_PUBLIC_EULER_DEPLOYMENT="$(jq -c . ../euler/deployments/hashkey-testnet.json)"
-export NEXT_PUBLIC_HSK_RPC_URL=http://127.0.0.1:18545
 npm run dev
 ```
 
-Use the same public variables at build time. Omit the RPC override for a public testnet manifest. For Anvil, add its RPC to your wallet before connecting. Explorer links are for public testnet receipts.
+The frontend reads the root `.env`. Put the compact deployment JSON in `NEXT_PUBLIC_EULER_DEPLOYMENT` and the RPC in `NEXT_PUBLIC_INK_RPC_URL`. For Anvil, add its RPC to your wallet before connecting. Explorer links are for public testnet receipts.
 
-From `keepers/`, install dependencies with `pnpm install --frozen-lockfile`. Set `BLUE_EULER_MANIFEST=../euler/deployments/hashkey-testnet.json`, set `BLUE_HSK_RPC_URL=http://127.0.0.1:18545` for Anvil and load the matching keeper key into `BLUE_KEEPER_PRIVATE_KEY` from a private environment. Run `pnpm euler-keeper`. Borrowing opens after 30 minutes of healthy reports. An admin can issue demo eligibility with `setEligibility(address,uint64)` on the policy.
+From `keepers/`, install dependencies with `pnpm install --frozen-lockfile`. The keeper reads the same root `.env`, including `BLUE_EULER_MANIFEST`, `BLUE_INK_RPC_URL`, and `BLUE_KEEPER_PRIVATE_KEY`. Run `pnpm euler-keeper`. New borrowing follows the session loan-to-value and does not wait for a keeper report. An admin can issue demo eligibility with `setEligibility(address,uint64)` on the policy.
 
 ## Public deployment scope
 

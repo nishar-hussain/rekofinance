@@ -1,6 +1,6 @@
 # Aave V3 protocol
 
-> **Previous lending engine.** For the active HashKey testnet app, use the [Euler project](../euler/README.md).
+> **Previous lending engine.** For the active Ink Sepolia app, use the [Euler project](../euler/README.md).
 
 [Architecture v3](../architecture-v3.md) describes the Blue-operated Aave V3 pool. This prototype pins **Aave V3 Origin 3.6.0**. The earlier Morpho demo lives in [protocol-old](../protocol-old/README.md). The two projects build independently.
 
