@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { isAbsolute, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createPublicClient, createWalletClient, http, isAddress, isAddressEqual, parseAbi, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { hashkeyTestnet } from "viem/chains";
+import { inkSepolia } from "viem/chains";
 import { NasdaqHaltSource } from "./halt/nasdaq.js";
 
-const tickers = { TSLAB: "TSLA", NVDAB: "NVDA", QQQB: "QQQ", SPCXB: "SPCX", GOOGLB: "GOOGL" } as const;
+const catalog = JSON.parse(readFileSync(fileURLToPath(new URL("../../frontend/src/lib/euler/stocks.json", import.meta.url)), "utf8")) as {
+  stocks: { id: string; ticker: string }[];
+};
+const tickers = Object.fromEntries(catalog.stocks.map(stock => [stock.id, stock.ticker]));
 const policyAbi = parseAbi(["function keeper() view returns (address)", "function calendar() view returns (address)", "function report(address,bool)"]);
 const calendarAbi = parseAbi([
   "function status(address) view returns (uint8)",
@@ -12,13 +18,29 @@ const calendarAbi = parseAbi([
   "function setOverride(address,uint8,uint64)",
 ]);
 
+function loadRootEnv() {
+  const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+  const text = readFileSync(resolve(root, ".env"), "utf8");
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const split = trimmed.indexOf("=");
+    if (split < 1) continue;
+    const key = trimmed.slice(0, split);
+    if (process.env[key] === undefined) process.env[key] = trimmed.slice(split + 1);
+  }
+  return root;
+}
+
 async function main() {
-  const manifest = process.env.BLUE_EULER_MANIFEST?.trim();
+  const root = loadRootEnv();
+  const manifestSetting = process.env.BLUE_EULER_MANIFEST?.trim();
+  const manifest = manifestSetting && !isAbsolute(manifestSetting) ? resolve(root, manifestSetting) : manifestSetting;
   const key = process.env.BLUE_KEEPER_PRIVATE_KEY?.trim();
   if (!manifest || !key || !/^0x[0-9a-fA-F]{64}$/.test(key)) throw new Error("Set BLUE_EULER_MANIFEST and BLUE_KEEPER_PRIVATE_KEY.");
   const record = JSON.parse(await readFile(manifest, "utf8"));
-  if (record?.chainId !== 133 || !isAddress(record.policy ?? "") || !isAddress(record.calendar ?? "")) {
-    throw new Error("Expected a HashKey testnet Euler manifest.");
+  if (record?.chainId !== 763373 || !isAddress(record.policy ?? "") || !isAddress(record.calendar ?? "")) {
+    throw new Error("Expected an Ink Sepolia Euler manifest.");
   }
   const markets = Object.entries(tickers).map(([symbol, ticker]) => {
     const pair = record.markets?.[symbol];
@@ -29,11 +51,11 @@ async function main() {
   });
   const policy = { address: record.policy as Address, abi: policyAbi } as const;
   const calendar = { address: record.calendar as Address, abi: calendarAbi } as const;
-  const transport = http(process.env.BLUE_HSK_RPC_URL?.trim() || hashkeyTestnet.rpcUrls.default.http[0]);
+  const transport = http(process.env.BLUE_INK_RPC_URL?.trim() || inkSepolia.rpcUrls.default.http[0]);
   const account = privateKeyToAccount(key as Hex);
-  const client = createPublicClient({ chain: hashkeyTestnet, transport });
-  const wallet = createWalletClient({ chain: hashkeyTestnet, transport, account });
-  if (await client.getChainId() !== 133) throw new Error("Use a chain 133 RPC.");
+  const client = createPublicClient({ chain: inkSepolia, transport });
+  const wallet = createWalletClient({ chain: inkSepolia, transport, account });
+  if (await client.getChainId() !== 763373) throw new Error("Use an Ink Sepolia RPC.");
   if (!isAddressEqual(await client.readContract({ ...policy, functionName: "keeper" }), account.address) ||
       !isAddressEqual(await client.readContract({ ...policy, functionName: "calendar" }), calendar.address)) {
     throw new Error("Keeper or calendar does not match the deployment.");

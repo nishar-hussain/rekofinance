@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   icons: { icon: "/brand/reko-icon.png", apple: "/brand/reko-icon.png" },
   title: "Reko Finance: lending for tokenized US stocks",
   description:
-    "Reko Finance is a lending protocol for tokenized US stocks on Ink Mainnet: Euler vaults with shared USDT liquidity and borrowing limits that follow US market hours.",
+    "Reko Finance is a lending protocol for tokenized US stocks on Ink Sepolia: Euler vaults with shared USDC liquidity and borrowing limits that follow US market hours.",
 };
 
 export const viewport: Viewport = {

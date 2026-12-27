@@ -1,11 +1,11 @@
 import { isAddress, parseAbi, zeroAddress, type Address } from "viem";
-import { hashkeyTestnet } from "viem/chains";
-import { STOCKS } from "../blue/pool";
+import { inkSepolia } from "viem/chains";
+import { STOCKS } from "./stocks";
 
 export const chain = {
-  ...hashkeyTestnet,
-  name: "HashKey Chain Testnet",
-  rpcUrls: { default: { http: [process.env.NEXT_PUBLIC_HSK_RPC_URL?.trim() || "https://testnet.hsk.xyz"] } },
+  ...inkSepolia,
+  name: "Ink Sepolia",
+  rpcUrls: { default: { http: [process.env.NEXT_PUBLIC_INK_RPC_URL?.trim() || inkSepolia.rpcUrls.default.http[0]] } },
 };
 
 const addresses = ["evc", "debtVault", "stable", "policy", "calendar", "swap", "factory"] as const;
@@ -17,9 +17,9 @@ export function parseDeployment(raw: string | undefined) {
   const data = JSON.parse(raw);
   if (data?.chainId !== chain.id || !addresses.every(key => isContractAddress(data[key])) ||
       !STOCKS.every(({ id }) => Array.isArray(data.markets?.[id]) && data.markets[id].length === 2 &&
-        data.markets[id].every(isContractAddress))) throw new Error("Invalid HashKey Euler deployment manifest.");
+        data.markets[id].every(isContractAddress))) throw new Error("Invalid Ink Sepolia Euler deployment manifest.");
   return data as Record<(typeof addresses)[number], Address> & {
-    markets: Record<(typeof STOCKS)[number]["id"], [Address, Address]>;
+    markets: Record<string, [Address, Address]>;
   };
 }
 
