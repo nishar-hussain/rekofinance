@@ -367,6 +367,16 @@ body:has(.loki-landing) {
 }
 
 .ll-agents { padding: 42px 54px 80px; background: #0a1f72; color: #f6f7fc; }
+.ll-balance {
+  margin: 36px 0 0;
+  overflow: hidden;
+  background: #0047d6;
+}
+.ll-balance img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .ll-agents-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1112,6 +1122,7 @@ body:has(.loki-landing) {
   .ll-steps h3 { font-size: 29px; }
   .ll-steps p { font-size: 12px; }
   .ll-steps li:last-child { padding-bottom: 0; }
+  .ll-balance { margin-top: 24px; }
   .ll-agents-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 38px; }
   .ll-agents-grid > div > p { font-size: 13px; max-width: 290px; margin: 23px 0; }
   .ll-permission-sheet { padding: 22px; }

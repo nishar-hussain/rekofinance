@@ -242,6 +242,15 @@ export default function Home() {
             <span className="ll-mono">04 / CAPABILITY, WITH BOUNDARIES</span>
             <span className="ll-mono">SESSION LIMITS ≠ LIQUIDATION</span>
           </div>
+          <figure className="ll-balance">
+            <Image
+              src="/images/market-balance.webp"
+              alt="A bull and a bear balanced on a plank held above a quarter dollar"
+              width={1200}
+              height={800}
+              sizes="(max-width: 700px) 100vw, 1200px"
+            />
+          </figure>
           <div className="ll-agents-grid">
             <div>
               <h2>
