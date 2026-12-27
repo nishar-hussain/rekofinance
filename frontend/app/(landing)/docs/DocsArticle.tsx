@@ -1,20 +1,8 @@
 import Link from "next/link";
 import { IconArrow } from "../../components/Icons";
-import { articles, docHref, type DocArticle } from "./content";
+import { articles, docHref, type DocArticle as DocArticleType } from "./content";
 
-function TopicLinks({ current }: { current: DocArticle }) {
-  return (
-    <ul className="docs-topics">
-      {articles.map((article) => (
-        <li key={article.slug}>
-          <Link href={docHref(article.slug)} aria-current={article.slug === current.slug ? "page" : undefined}>
-            {article.slug ? article.title : "Overview"}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
+type DocArticle = DocArticleType;
 
 export default function DocsArticle({ article }: { article: DocArticle }) {
   const index = articles.indexOf(article);
@@ -23,18 +11,7 @@ export default function DocsArticle({ article }: { article: DocArticle }) {
 
   return (
     <div className="wrap docs-frame">
-      <aside className="docs-sidebar">
-        <nav className="docs-sidebar-desktop" aria-label="Documentation topics">
-          <p className="docs-label">Topics</p>
-          <TopicLinks current={article} />
-        </nav>
-        <details className="docs-sidebar-mobile" key={article.slug}>
-          <summary>Browse topics</summary>
-          <nav aria-label="Documentation topics"><TopicLinks current={article} /></nav>
-        </details>
-      </aside>
-
-      <main className="docs-main" id="docs-main" tabIndex={-1}>
+      <main className="docs-main xd-main" id="docs-main" tabIndex={-1}>
         <header className="docs-title">
           <p>BNB Chain and Aave archive</p>
           <h1>{article.title}</h1>
