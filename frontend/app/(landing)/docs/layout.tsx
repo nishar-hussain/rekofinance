@@ -22,7 +22,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
       <div className="xd-frame">
         <DocsSidebar />
         {children}
-        <footer className="xd-foot">2026 Reko Finance. Documentation for stock-backed USDT lending.</footer>
+        <footer className="xd-foot">2026 Reko Finance. Documentation for stock-backed USDC lending.</footer>
       </div>
     </div>
   );

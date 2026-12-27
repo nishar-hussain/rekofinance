@@ -4,7 +4,7 @@ import { guideBySlug } from "./pages";
 
 export const metadata: Metadata = {
   title: "Introduction | Reko Finance Docs",
-  description: "Reko Finance lends USDT against tokenized stocks with session-aware borrow limits.",
+  description: "Reko Finance lends USDC against tokenized stocks with session-aware borrow limits.",
 };
 
 export default function DocsPage() {

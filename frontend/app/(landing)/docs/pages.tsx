@@ -12,23 +12,23 @@ export type GuidePage = {
 const FAQ = [
   {
     q: "What is Reko Finance?",
-    a: "Reko Finance is a lending market for tokenized US stocks. A wallet posts one stock as collateral and borrows USDT from a shared vault. The stock exposure stays in the position until the loan is closed.",
+    a: "Reko Finance is a lending market for tokenized US stocks. A wallet posts one stock as collateral and borrows USDC from a shared vault. The stock exposure stays in the position until the loan is closed.",
   },
   {
     q: "What do I hold when I use Reko?",
-    a: "Supplied stock is held as shares of that stock’s collateral vault. Supplied USDT is held as shares of the USDT vault. A borrow creates USDT debt against the posted collateral. The workspace shows those balances after the wallet connects.",
+    a: "Supplied stock is held as shares of that stock’s collateral vault. Supplied USDC is held as shares of the USDC vault. A borrow creates USDC debt against the posted collateral. The workspace shows those balances after the wallet connects.",
   },
   {
     q: "Which asset can I borrow?",
-    a: "USDT is the only borrowable asset. The five collateral markets are Tesla, NVIDIA, Invesco QQQ, SpaceX, and Alphabet. Each account uses one of those stocks at a time.",
+    a: "USDC is the only borrowable asset. The Borrow page lists 52 stock collateral markets, including Apple, Tesla, NVIDIA, and Invesco QQQ. Each account uses one of those stocks at a time.",
   },
   {
     q: "Can I borrow against more than one stock?",
     a: "A new draw requires exactly one enabled collateral. Repay the open loan and withdraw that collateral before posting a different stock.",
   },
   {
-    q: "How much USDT can I borrow?",
-    a: "The borrow limit is the USDT value of the posted collateral multiplied by the session loan-to-value. The current session limits are 50% while the market is open, 46% in the extended session, 40% when the market is closed, and 35% on weekends and exchange holidays. Vault cash and the vault cap can lower the amount available.",
+    q: "How much USDC can I borrow?",
+    a: "The borrow limit is the USDC value of the posted collateral multiplied by the session loan-to-value. The current session limits are 50% while the market is open, 46% in the extended session, 40% when the market is closed, and 35% on weekends and exchange holidays. Vault cash and the vault cap can lower the amount available.",
   },
   {
     q: "What happens outside regular US market hours?",
@@ -36,7 +36,7 @@ const FAQ = [
   },
   {
     q: "When can I withdraw collateral?",
-    a: "Collateral stays locked while any USDT debt remains. Repay the loan in full, including interest accrued up to repayment, and then withdraw the collateral shares.",
+    a: "Collateral stays locked while any USDC debt remains. Repay the loan in full, including interest accrued up to repayment, and then withdraw the collateral shares.",
   },
   {
     q: "How do supply and borrow rates work?",
@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Which network does Reko use?",
-    a: "Reko Finance is presented as live on Ink Mainnet. The wallet workspace in this build still connects to the configured HashKey Chain Testnet deployment, chain ID 133, until Ink vault addresses are configured. The network page describes that wallet setup.",
+    a: "The wallet workspace runs on Ink Sepolia, chain ID 763373. Gas is paid in testnet ETH. The network page lists the wallet setup.",
   },
   {
     q: "Is there a minimum borrow size?",
@@ -76,15 +76,15 @@ export const GUIDE_PAGES: GuidePage[] = [
   {
     slug: "",
     title: "Introduction",
-    description: "Reko Finance lends USDT against one tokenized stock and keeps the borrow limit tied to the US market session.",
+    description: "Reko Finance lends USDC against one tokenized stock and keeps the borrow limit tied to the US market session.",
     sections: [
       {
         id: "overview",
         title: "Overview",
         body: (
           <>
-            <p>Reko Finance is a lending interface for tokenized stocks. A holder can post Tesla, NVIDIA, Invesco QQQ, SpaceX, or Alphabet as collateral and borrow USDT without selling that stock first.</p>
-            <p>One USDT vault supplies the shared liquidity. Each stock has its own collateral vault. New borrowing follows the session loan-to-value for that stock, and liquidation uses a separate threshold.</p>
+            <p>Reko Finance is a lending interface for tokenized stocks. A holder can post Tesla, NVIDIA, Invesco QQQ, SpaceX, or Apple as collateral and borrow USDC without selling that stock first.</p>
+            <p>One USDC vault supplies the shared liquidity. Each stock has its own collateral vault. New borrowing follows the session loan-to-value for that stock, and liquidation uses a separate threshold.</p>
           </>
         ),
       },
@@ -94,7 +94,7 @@ export const GUIDE_PAGES: GuidePage[] = [
         body: (
           <ul>
             <li><strong>One collateral.</strong> A new loan uses one stock vault.</li>
-            <li><strong>Shared USDT liquidity.</strong> Suppliers fund one debt vault used by every listed stock.</li>
+            <li><strong>Shared USDC liquidity.</strong> Suppliers fund one debt vault used by every listed stock.</li>
             <li><strong>Session limits.</strong> Borrowing power is 50%, 46%, 40%, or 35% of collateral value, depending on the US session.</li>
             <li><strong>Separate liquidation line.</strong> Health uses a 62.5% threshold.</li>
             <li><strong>Wallet settlement.</strong> Supply, borrow, repay, and withdraw are wallet transactions.</li>
@@ -123,29 +123,29 @@ export const GUIDE_PAGES: GuidePage[] = [
         body: (
           <ol>
             <li>Supply one stock to its collateral vault.</li>
-            <li>Enable that vault as collateral and authorize the USDT vault as controller.</li>
-            <li>Borrow USDT up to the current session limit.</li>
-            <li>Repay the USDT debt in full.</li>
+            <li>Enable that vault as collateral and authorize the USDC vault as controller.</li>
+            <li>Borrow USDC up to the current session limit.</li>
+            <li>Repay the USDC debt in full.</li>
             <li>Withdraw the collateral shares.</li>
           </ol>
         ),
       },
       {
         id: "supply-side",
-        title: "USDT suppliers",
-        body: <p>A supplier deposits USDT into the shared vault and receives vault shares. Interest accrues while borrowers use that liquidity. A withdrawal depends on cash still available in the vault.</p>,
+        title: "USDC suppliers",
+        body: <p>A supplier deposits USDC into the shared vault and receives vault shares. Interest accrues while borrowers use that liquidity. A withdrawal depends on cash still available in the vault.</p>,
       },
       {
         id: "borrow-side",
         title: "Stock borrowers",
-        body: <p>A borrower keeps the stock exposure through collateral vault shares. The USDT draw is debt. The policy hook checks the draw before the vault releases liquidity.</p>,
+        body: <p>A borrower keeps the stock exposure through collateral vault shares. The USDC draw is debt. The policy hook checks the draw before the vault releases liquidity.</p>,
       },
     ],
   },
   {
     slug: "frequently-asked-questions",
     title: "Frequently Asked Questions",
-    description: "Short answers about collateral, USDT borrowing, session limits, and wallet use.",
+    description: "Short answers about collateral, USDC borrowing, session limits, and wallet use.",
     sections: [
       {
         id: "questions",
@@ -156,8 +156,8 @@ export const GUIDE_PAGES: GuidePage[] = [
   },
   {
     slug: "borrowing",
-    title: "Borrowing USDT",
-    description: "A borrow draws USDT from the shared vault against one posted stock.",
+    title: "Borrowing USDC",
+    description: "A borrow draws USDC from the shared vault against one posted stock.",
     sections: [
       {
         id: "limit",
@@ -167,24 +167,24 @@ export const GUIDE_PAGES: GuidePage[] = [
       {
         id: "checks",
         title: "Checks before a draw",
-        body: <p>The account must be eligible, exactly one collateral must be enabled, the keeper report must be fresh, and the borrow price must be no more than one hour old. A halted market or a corporate action sets the borrow limit to zero.</p>,
+        body: <p>The account must be eligible and exactly one collateral must be enabled. A halted market or a corporate action sets the borrow limit to zero.</p>,
       },
       {
         id: "liquidity",
         title: "Liquidity and caps",
-        body: <p>The vault must hold enough USDT cash, and total borrows must stay within the vault cap. A request that passes the session limit can still fail if liquidity is short.</p>,
+        body: <p>The vault must hold enough USDC cash, and total borrows must stay within the vault cap. A request that passes the session limit can still fail if liquidity is short.</p>,
       },
     ],
   },
   {
     slug: "supplying",
-    title: "Supplying USDT",
-    description: "USDT deposits fund the shared vault and receive variable supply yield.",
+    title: "Supplying USDC",
+    description: "USDC deposits fund the shared vault and receive variable supply yield.",
     sections: [
       {
         id: "deposit",
         title: "Deposit and shares",
-        body: <p>Supplying USDT mints vault shares. Those shares are the supplier’s claim on the vault. Borrowers draw from the same reserve, so supplier withdrawals depend on unused cash.</p>,
+        body: <p>Supplying USDC mints vault shares. Those shares are the supplier’s claim on the vault. Borrowers draw from the same reserve, so supplier withdrawals depend on unused cash.</p>,
       },
       {
         id: "rate",
@@ -230,7 +230,7 @@ export const GUIDE_PAGES: GuidePage[] = [
       {
         id: "health",
         title: "Health factor",
-        body: <p>Health equals collateral value times 0.625, divided by USDT debt. A position can be liquidated when health is below 1. The session limit can be lower than 62.5% and still leave a previously opened loan healthy.</p>,
+        body: <p>Health equals collateral value times 0.625, divided by USDC debt. A position can be liquidated when health is below 1. The session limit can be lower than 62.5% and still leave a previously opened loan healthy.</p>,
       },
       {
         id: "locked",
@@ -252,7 +252,7 @@ export const GUIDE_PAGES: GuidePage[] = [
       {
         id: "vaults",
         title: "Vaults",
-        body: <p>The USDT vault is the debt and liquidity vault. Each stock vault holds collateral shares. Euler accounts for interest, debt, and liquidation. The Ethereum Vault Connector links the account to the vaults it has enabled.</p>,
+        body: <p>The USDC vault is the debt and liquidity vault. Each stock vault holds collateral shares. Euler accounts for interest, debt, and liquidation. The Ethereum Vault Connector links the account to the vaults it has enabled.</p>,
       },
       {
         id: "policy",
@@ -274,17 +274,17 @@ export const GUIDE_PAGES: GuidePage[] = [
       {
         id: "product-network",
         title: "Product network",
-        body: <p>Reko Finance is presented as live on Ink Mainnet. Ink Mainnet uses chain ID 57073 and ETH for gas.</p>,
+        body: <p>Reko Finance runs on Ink Sepolia. Ink Sepolia uses chain ID 763373 and ETH for gas.</p>,
       },
       {
         id: "workspace",
         title: "Current workspace",
-        body: <p>This build’s wallet workspace still targets the configured HashKey Chain Testnet deployment, chain ID 133. Transactions on that deployment use testnet HSK. Connect the wallet to the network named in the workspace before supplying or borrowing.</p>,
+        body: <p>The wallet workspace targets Ink Sepolia. Connect the wallet to Ink Sepolia before supplying or borrowing. The explorer is explorer-sepolia.inkonchain.com.</p>,
       },
       {
         id: "actions",
         title: "Wallet actions",
-        body: <p>The workspace can supply USDT, supply collateral, borrow, repay, and withdraw. Each action needs a connected wallet on the configured network. If no deployment is configured, the workspace asks for that configuration and offers the simulator.</p>,
+        body: <p>The workspace can supply USDC, supply collateral, borrow, repay, and withdraw. Each action needs a connected wallet on the configured network. If no deployment is configured, the workspace asks for that configuration and offers the simulator.</p>,
       },
     ],
   },
