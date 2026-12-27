@@ -10,13 +10,11 @@
 }
 
 .brand-logo-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: #164cf2;
-  color: #fff;
+  object-fit: cover;
 }
 
 @media (max-width: 480px) {
