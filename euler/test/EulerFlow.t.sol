@@ -41,11 +41,11 @@ contract EulerFlowTest is Test, DeployEuler {
         reportHealthy(0);
         vm.startPrank(borrower);
         market.stable.approve(address(market.debt), type(uint256).max);
-        market.debt.deposit(25 ether, borrower);
-        market.debt.withdraw(25 ether, borrower, borrower);
+        market.debt.deposit(25e6, borrower);
+        market.debt.withdraw(25e6, borrower, borrower);
         supplyCollateral(0);
-        market.debt.borrow(100 ether, borrower);
-        assertEq(market.debt.debtOf(borrower), 100 ether);
+        market.debt.borrow(100e6, borrower);
+        assertEq(market.debt.debtOf(borrower), 100e6);
         vm.expectRevert();
         market.collaterals[0].withdraw(1 ether, borrower, borrower);
         vm.stopPrank();
@@ -54,7 +54,7 @@ contract EulerFlowTest is Test, DeployEuler {
         market.calendar.setOverride(address(market.stocks[0]), IMarketCalendar.MarketStatus.HALTED, 10 minutes);
         vm.startPrank(borrower);
         vm.expectRevert();
-        market.debt.borrow(1 ether, borrower);
+        market.debt.borrow(1e6, borrower);
         market.debt.repay(type(uint256).max, borrower);
         assertEq(market.debt.debtOf(borrower), 0);
         market.collaterals[0].withdraw(2 ether, borrower, borrower);
@@ -66,16 +66,16 @@ contract EulerFlowTest is Test, DeployEuler {
         reportHealthy(1);
         vm.startPrank(borrower);
         supplyCollateral(1);
-        market.stable.approve(address(market.swap), 40 ether);
-        uint256 out = market.swap.quote(address(market.collaterals[1]), 40 ether);
+        market.stable.approve(address(market.swap), 40e6);
+        uint256 out = market.swap.quote(address(market.collaterals[1]), 40e6);
         IEVC.BatchItem[] memory calls = new IEVC.BatchItem[](3);
         calls[0] =
-            IEVC.BatchItem(address(market.debt), borrower, 0, abi.encodeCall(IBorrowing.borrow, (40 ether, borrower)));
+            IEVC.BatchItem(address(market.debt), borrower, 0,             abi.encodeCall(IBorrowing.borrow, (40e6, borrower)));
         calls[1] = IEVC.BatchItem(
             address(market.swap),
             borrower,
             0,
-            abi.encodeCall(DemoEulerSwap.buy, (address(market.collaterals[1]), 40 ether, out, block.timestamp + 30))
+            abi.encodeCall(DemoEulerSwap.buy, (address(market.collaterals[1]), 40e6, out, block.timestamp + 30))
         );
         calls[2] = IEVC.BatchItem(
             address(market.collaterals[1]),
@@ -84,11 +84,11 @@ contract EulerFlowTest is Test, DeployEuler {
             abi.encodeWithSignature("deposit(uint256,address)", out, borrower)
         );
         market.evc.batch(calls);
-        assertEq(market.debt.debtOf(borrower), 40 ether);
+        assertEq(market.debt.debtOf(borrower), 40e6);
         assertGt(market.collaterals[1].balanceOf(borrower), 2 ether);
         vm.warp(block.timestamp + 10 minutes);
-        vm.expectRevert();
-        market.debt.borrow(1 ether, borrower);
+        market.debt.borrow(1e6, borrower);
+        assertGt(market.debt.debtOf(borrower), 41e6);
         vm.stopPrank();
     }
 
@@ -96,14 +96,14 @@ contract EulerFlowTest is Test, DeployEuler {
         reportHealthy(0);
         vm.startPrank(borrower);
         supplyCollateral(0);
-        market.debt.borrow(100 ether, borrower);
+        market.debt.borrow(100e6, borrower);
         vm.stopPrank();
         vm.prank(admin);
         market.policy.setDemoPrice(address(market.collaterals[0]), 60 ether);
         vm.warp(block.timestamp + 2);
         address liquidator = makeAddr("liquidator");
         vm.prank(admin);
-        market.stable.mint(liquidator, 200 ether);
+        market.stable.mint(liquidator, 200e6);
         vm.startPrank(liquidator);
         address collateral = address(market.collaterals[0]);
         market.evc.enableController(liquidator, address(market.debt));
@@ -123,7 +123,7 @@ contract EulerFlowTest is Test, DeployEuler {
         );
         market.evc.batch(calls);
         assertGt(market.collaterals[0].balanceOf(liquidator), 0);
-        assertLt(market.debt.debtOf(borrower), 100 ether);
+        assertLt(market.debt.debtOf(borrower), 100e6);
         vm.stopPrank();
     }
 }

@@ -19,7 +19,8 @@ contract DemoEulerSwap {
     function quote(address collateral, uint256 amountIn) public view returns (uint256) {
         (, uint128 price,,,) = policy.markets(collateral);
         require(price != 0, "unknown market");
-        return (amountIn * 9975 / 10_000) * 1 ether / uint256(price);
+        // amountIn is 6-decimal USDC. Stock output stays 18 decimals.
+        return (amountIn * 9975 / 10_000) * 1e30 / uint256(price);
     }
 
     function buy(address collateral, uint256 amountIn, uint256 minOut, uint256 deadline) external {

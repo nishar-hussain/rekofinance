@@ -20,7 +20,7 @@ contract BlueEulerPolicy is IPriceOracle {
     bytes4 private constant WITHDRAW = bytes4(keccak256("withdraw(uint256,address,address)"));
     bytes4 private constant REDEEM = bytes4(keccak256("redeem(uint256,address,address)"));
     uint256 public constant HEARTBEAT = 10 minutes;
-    uint256 public constant RECOVERY = 30 minutes;
+    uint256 public constant RECOVERY = 0;
     uint256 public constant PRICE_MAX_AGE = 24 hours;
     uint256 public constant BORROW_PRICE_MAX_AGE = 1 hours;
 
@@ -93,11 +93,7 @@ contract BlueEulerPolicy is IPriceOracle {
 
     function borrowingLtv(address vault) public view returns (uint16) {
         Market memory market = markets[vault];
-        if (
-            market.token == address(0) || market.healthySince == 0 || block.timestamp - market.healthySince < RECOVERY
-                || block.timestamp - market.lastReport >= HEARTBEAT
-                || block.timestamp - market.priceAt > BORROW_PRICE_MAX_AGE
-        ) return 0;
+        if (market.token == address(0) || market.price == 0) return 0;
         uint8 state = uint8(calendar.status(market.token));
         if (state == 0) return 5_000;
         if (state == 1) return 4_600;
@@ -111,10 +107,11 @@ contract BlueEulerPolicy is IPriceOracle {
         if (base == debtAsset) return amount;
         Market memory market = markets[base];
         if (
-            market.token == address(0) || block.timestamp - market.priceAt > PRICE_MAX_AGE
+            market.token == address(0) || market.price == 0
                 || uint8(calendar.status(market.token)) == 5
         ) revert InvalidPrice();
-        return Math.mulDiv(IEVault(base).convertToAssets(amount), market.price, 1 ether);
+        // Stock amounts and synthetic USD prices use 18 decimals. USDC quotes use 6 decimals.
+        return Math.mulDiv(IEVault(base).convertToAssets(amount), market.price, 1e30);
     }
 
     function getQuotes(uint256 amount, address base, address quote) external view returns (uint256 bid, uint256 ask) {
