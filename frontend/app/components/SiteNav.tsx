@@ -7,11 +7,11 @@ import { IconArrow } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
-  { href: "#market-status", label: "Market hours" },
-  { href: "#how", label: "How it works" },
-  { href: "#risk", label: "Risk design" },
-  { href: "#roadmap", label: "Roadmap" },
+  { href: "#markets", label: "Markets" },
+  { href: "#product", label: "The product" },
+  { href: "#sessions", label: "Sessions" },
   { href: "/docs", label: "Docs" },
+  { href: "/litepaper", label: "Litepaper" },
 ];
 
 export default function SiteNav({ docs = false }: { docs?: boolean }) {
@@ -22,7 +22,7 @@ export default function SiteNav({ docs = false }: { docs?: boolean }) {
   return (
     <header className="nav">
       <nav className="wrap nav-inner" aria-label="Primary">
-        <Link className="brand" href={docs ? "/" : "#top"} aria-label={docs ? "Loki Finance home" : "Loki Finance, back to top"}>
+        <Link className="brand" href={docs ? "/" : "#top"} aria-label={docs ? "Reko Finance home" : "Reko Finance, back to top"}>
           <BrandLogo />
         </Link>
         <ul className="nav-links">

@@ -209,7 +209,7 @@ export default function LiveApp() {
       <section className="app-masthead">
         <div className="wrap">
           <div className="app-heading">
-            <h1>Loki <em>onchain.</em></h1>
+            <h1>Reko <em>onchain.</em></h1>
             <a href={`${explorer}/address/${BLUE.pool}`}>View pool on BscScan</a>
           </div>
           <p>{IS_DEMO ? "Demo market on BNB Smart Chain mainnet. It uses test tokens with no value. Transactions cost real BNB gas." : "BNB Smart Chain mainnet. Wallet approvals use real tokens and BNB gas."}</p>

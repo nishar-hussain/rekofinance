@@ -20,10 +20,10 @@ const config = createConfig({
       projectId,
       showQrModal: false,
       metadata: {
-        name: "Loki Finance",
+        name: "Reko Finance",
         description: "Euler lending on HashKey Chain Testnet",
         url: appUrl,
-        icons: [new URL("/icon", appUrl).href],
+        icons: [new URL("/brand/reko-icon.png", appUrl).href],
       },
     })] : []),
   ],

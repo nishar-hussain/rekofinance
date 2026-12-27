@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EulerApp from "./EulerApp";
 
-export const metadata: Metadata = { title: "Overview | Loki Finance on HashKey" };
+export const metadata: Metadata = { title: "Overview | Reko Finance" };
 
 export default function Page() {
   return <EulerApp mode="overview" />;

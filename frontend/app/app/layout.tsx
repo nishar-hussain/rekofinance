@@ -20,10 +20,10 @@ const instrumentSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  icons: { icon: "/icon", apple: "/icon" },
-  title: "Loki Finance: lending for tokenized US stocks on HashKey Chain Testnet",
+  icons: { icon: "/brand/reko-icon.png", apple: "/brand/reko-icon.png" },
+  title: "Reko Finance: lending for tokenized US stocks",
   description:
-    "Loki Finance is a hackathon lending protocol for tokenized US stocks on HashKey Chain Testnet: Euler vaults with shared test stablecoin liquidity and borrowing limits that follow US market hours.",
+    "Reko Finance is a lending protocol for tokenized US stocks on Ink Mainnet: Euler vaults with shared USDT liquidity and borrowing limits that follow US market hours.",
 };
 
 export const viewport: Viewport = {

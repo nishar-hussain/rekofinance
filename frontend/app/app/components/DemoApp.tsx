@@ -32,7 +32,7 @@ export default function DemoApp() {
   const riskPosition = demoPosition(state);
   return (
     <main id="app-main" tabIndex={-1} className="wrap dapp">
-      <h1 className="dapp-title">Loki Finance simulator</h1>
+      <h1 className="dapp-title">Reko Finance simulator</h1>
       <p className="dapp-sub">
         Illustrative stock-backed lending with sample balances and prices. The onchain Euler workspace is available from the navigation.
       </p>
