@@ -3,7 +3,7 @@ export const LANDING_STOCKS = [
   { id: "NVDAB", symbol: "mNVDAB", name: "NVIDIA", price: 150.65, qty: 4, spark: [40, 44, 42, 49, 47, 55, 52, 60, 58] },
   { id: "QQQB", symbol: "mQQQB", name: "Invesco QQQ", price: 636.47, qty: 1, spark: [50, 52, 51, 54, 53, 57, 56, 59, 61] },
   { id: "SPCXB", symbol: "mSPCXB", name: "SpaceX", price: 129.32, qty: 5, spark: [48, 46, 51, 49, 53, 50, 56, 54, 57] },
-  { id: "GOOGLB", symbol: "mGOOGLB", name: "Alphabet", price: 275.45, qty: 2, spark: [55, 57, 54, 58, 60, 59, 63, 62, 66] },
+  { id: "AAPLB", symbol: "AAPL", name: "Apple", price: 345.67, qty: 2, spark: [55, 57, 54, 58, 60, 59, 63, 62, 66] },
 ] as const;
 
 export type LandingStockId = (typeof LANDING_STOCKS)[number]["id"];

@@ -7,7 +7,7 @@ export default function MarketsStrip() {
     <section data-reveal="true" id="markets" className="ll-markets">
       <div className="ll-section-label">
         <span className="ll-mono">THE COLLATERAL SET</span>
-        <span className="ll-mono">FIVE STOCKS · ONE USDT VAULT</span>
+        <span className="ll-mono">STOCK COLLATERAL · ONE USDC VAULT</span>
       </div>
       <div className="ll-markets-intro">
         <h2>
@@ -31,10 +31,10 @@ export default function MarketsStrip() {
         ))}
         <article className="ll-market-card ll-market-debt">
           <div className="ll-market-top">
-            <LandingToken symbol="USDT" size={40} />
+            <LandingToken symbol="USDC" size={40} />
             <span className="ll-mono">SHARED LIQUIDITY</span>
           </div>
-          <strong>USDT</strong>
+          <strong>USDC</strong>
           <span>Debt vault</span>
           <em>Borrow asset</em>
         </article>

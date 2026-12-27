@@ -119,7 +119,7 @@ export default function SessionChart() {
           <div className="ll-session-example">
             <div>
               <span>On $1,000 collateral</span>
-              <strong>${(COLLATERAL * ltv).toFixed(0)} USDT</strong>
+              <strong>${(COLLATERAL * ltv).toFixed(0)} USDC</strong>
             </div>
             <div>
               <span>Liquidation threshold</span>

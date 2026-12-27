@@ -22,12 +22,12 @@ const TOUR = [
   {
     label: "02 / BORROW",
     title: "Collateral becomes borrow power.",
-    body: "After the supply is confirmed, the sample position can draw USDT up to the session loan-to-value limit.",
+    body: "After the supply is confirmed, the sample position can draw USDC up to the session loan-to-value limit.",
   },
   {
     label: "03 / REPAY",
     title: "Every repay has a clear result.",
-    body: "Repay the sample debt to unlock the collateral. Real vault actions need a wallet on Ink Mainnet and ETH for gas.",
+    body: "Repay the sample debt to unlock the collateral. Real vault actions need a wallet on Ink Sepolia and ETH for gas.",
   },
 ];
 
@@ -97,7 +97,7 @@ export default function ProductExperience() {
           <span><IconWallet /> Example wallet</span>
         </div>
         <div className="ll-example-tabs">
-          {["Supply stock", "Borrow USDT", "Repay"].map((label, index) => (
+          {["Supply stock", "Borrow USDC", "Repay"].map((label, index) => (
             <button key={label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>
               {label}
             </button>
@@ -162,7 +162,7 @@ export default function ProductExperience() {
                   <div className="ll-grant-balance">
                     <strong>
                       {borrowLimit.toFixed(0)}
-                      <small>USDT borrow limit</small>
+                      <small>USDC borrow limit</small>
                     </strong>
                     <span>
                       50% open-session LTV
@@ -176,10 +176,10 @@ export default function ProductExperience() {
                     onClick={() => {
                       setBorrowed(true);
                       setStep(2);
-                      setMessage("Sample borrow confirmed. 100 USDT of debt is open. No transaction was sent.");
+                      setMessage("Sample borrow confirmed. 100 USDC of debt is open. No transaction was sent.");
                     }}
                   >
-                    Simulate a 100 USDT borrow <IconArrowRight size={14} />
+                    Simulate a 100 USDC borrow <IconArrowRight size={14} />
                   </button>
                 </>
               ) : (
@@ -197,7 +197,7 @@ export default function ProductExperience() {
               <div className="ll-grant-balance">
                 <strong>
                   {debt}
-                  <small>USDT debt</small>
+                  <small>USDC debt</small>
                 </strong>
                 <span>
                   {health ? `Health ${health.toFixed(2)}` : "No debt"}

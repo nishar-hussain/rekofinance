@@ -19,15 +19,15 @@ import { LANDING_STOCKS } from "./landing-markets";
 const QUESTIONS = [
   {
     q: "What does Reko Finance actually do?",
-    a: "Reko lets a wallet post one stock as collateral and borrow USDT from a shared Euler vault on Ink Mainnet. Borrowing limits follow the stock and the US market session.",
+    a: "Reko lets a wallet post one stock as collateral and borrow USDC from a shared Euler vault on Ink Sepolia. Borrowing limits follow the stock and the US market session.",
   },
   {
     q: "Do I need a wallet?",
-    a: "Yes. Supply, borrow, repay and withdraw are wallet transactions on Ink Mainnet. Gas is paid in ETH. The landing demo does not send a transaction.",
+    a: "Yes. Supply, borrow, repay and withdraw are wallet transactions on Ink Sepolia. Gas is paid in ETH. The landing demo does not send a transaction.",
   },
   {
     q: "Can I use more than one stock as collateral?",
-    a: "Each account uses one collateral stock at a time. The markets include Tesla, NVIDIA, QQQ, SpaceX and Alphabet.",
+    a: "Each account uses one collateral stock at a time. The markets include Tesla, NVIDIA, QQQ, SpaceX and Apple.",
   },
   {
     q: "What happens outside regular US market hours?",
@@ -38,8 +38,8 @@ const QUESTIONS = [
     a: "Collateral stays locked while any debt remains. Repay the loan in full, then withdraw the stock shares from the collateral vault.",
   },
   {
-    q: "Is this live mainnet lending?",
-    a: "Yes. Reko Finance is live on Ink Mainnet. Borrowers post stock collateral and draw USDT from the shared vault.",
+    q: "Is this live on Ink Sepolia?",
+    a: "Yes. Reko Finance is live on Ink Sepolia. Borrowers post stock collateral and draw USDC from the shared vault.",
   },
 ];
 
@@ -73,9 +73,9 @@ export default function Home() {
             <p>
               Post one stock.
               <br />
-              Draw USDT from a shared vault.
+              Draw USDC from a shared vault.
               <br />
-              Live on Ink Mainnet.
+              Live on Ink Sepolia.
             </p>
             <Link className="ll-button-white" href="/app">
               Open your workspace <IconArrowUpRight size={20} />
@@ -86,7 +86,7 @@ export default function Home() {
             <a href="#manifesto" aria-label="Discover Reko Finance">
               <IconArrowDown size={18} />
             </a>
-            <span className="ll-mono">LIVE ON INK MAINNET ↗</span>
+            <span className="ll-mono">LIVE ON INK SEPOLIA ↗</span>
           </div>
         </section>
 
@@ -107,7 +107,7 @@ export default function Home() {
                 A holder wants cash without selling the stock. The vault needs to know what was posted, how much can be borrowed, and when the position can be closed.
               </p>
               <p>
-                Reko connects a stock vault to a shared USDT vault. Confirm the supply, draw within the session limit, and repay against the same position.
+                Reko connects a stock vault to a shared USDC vault. Confirm the supply, draw within the session limit, and repay against the same position.
               </p>
               <a className="ll-text-link" href="#product">
                 Meet the lending layer <IconArrowDown size={16} />
@@ -157,7 +157,7 @@ export default function Home() {
             </h2>
             <div>
               <p>
-                Supply a stock, borrow USDT, and repay from the same workspace. Live on Ink Mainnet. All in one place.
+                Supply a stock, borrow USDC, and repay from the same workspace. Live on Ink Sepolia. All in one place.
               </p>
               <Link className="ll-light-link" href="/app/borrow">
                 Build your position <IconArrowUpRight size={17} />
@@ -186,7 +186,7 @@ export default function Home() {
               <p>
                 Collateral for the position you keep.
                 <br />
-                USDT for the cash you need.
+                USDC for the cash you need.
                 <br />
                 Limits that keep it all connected.
               </p>
@@ -204,7 +204,7 @@ export default function Home() {
               <li>
                 <span className="ll-mono">01 / SUPPLY</span>
                 <h3>Post one stock.</h3>
-                <p>Choose Tesla, NVIDIA, QQQ, SpaceX or Alphabet, supply it to its Euler vault, and enable it as collateral.</p>
+                <p>Choose Tesla, NVIDIA, QQQ, SpaceX or Apple, supply it to its Euler vault, and enable it as collateral.</p>
                 <div className="ll-step-icons">
                   {LANDING_STOCKS.map((stock) => (
                     <LandingToken key={stock.id} symbol={stock.id} size={28} />
@@ -214,19 +214,19 @@ export default function Home() {
               </li>
               <li>
                 <span className="ll-mono">02 / BORROW</span>
-                <h3>Draw USDT from the shared vault.</h3>
+                <h3>Draw USDC from the shared vault.</h3>
                 <p>The policy hook checks the session limit, prices and keeper heartbeat before the debt vault releases liquidity.</p>
                 <div className="ll-step-icons">
-                  <LandingToken symbol="USDT" size={28} />
+                  <LandingToken symbol="USDC" size={28} />
                 </div>
                 <span className="ll-step-tag">DEBT VAULT &amp; POLICY</span>
               </li>
               <li>
                 <span className="ll-mono">03 / REPAY</span>
                 <h3>Close the loan. Unlock the stock.</h3>
-                <p>Repay USDT in full, then withdraw collateral. Health stays visible while prices and debt change.</p>
+                <p>Repay USDC in full, then withdraw collateral. Health stays visible while prices and debt change.</p>
                 <div className="ll-step-icons">
-                  <LandingToken symbol="USDT" size={28} />
+                  <LandingToken symbol="USDC" size={28} />
                   <LandingToken symbol="TSLAB" size={28} />
                 </div>
                 <span className="ll-step-tag">REPAY &amp; WITHDRAW</span>
@@ -319,7 +319,7 @@ export default function Home() {
                 Across your stack.
               </h2>
               <p>
-                Start with the Ink Mainnet workspace. Read vault state with viem. Keep the same Euler debt and collateral model wherever the product goes.
+                Start with the Ink Sepolia workspace. Read vault state with viem. Keep the same Euler debt and collateral model wherever the product goes.
               </p>
               <div className="ll-developer-links">
                 <Link className="ll-text-link" href="/docs/architecture">
@@ -330,7 +330,7 @@ export default function Home() {
                 </Link>
               </div>
               <p className="ll-small-note">
-                Reko Finance is live on Ink Mainnet. See the docs for wallet setup.
+                Reko Finance is live on Ink Sepolia. See the docs for wallet setup.
               </p>
             </div>
             <IntegrationCode />
@@ -365,7 +365,7 @@ export default function Home() {
         <footer className="ll-footer">
           <div className="ll-footer-top">
             <span className="ll-mono">THE NEXT CHAPTER IS YOURS.</span>
-            <span className="ll-mono">REKO / LIVE ON INK MAINNET</span>
+            <span className="ll-mono">REKO / LIVE ON INK SEPOLIA</span>
           </div>
           <div className="ll-footer-cta">
             <h2>
