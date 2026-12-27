@@ -15,8 +15,8 @@ type Mode = "overview" | "earn" | "borrow" | "leverage";
 type Action = "supply" | "withdraw" | "collateral" | "release" | "borrow" | "repay" | "leverage";
 
 const actions: Record<Action, string> = {
-  supply: "Supply mUSDT", withdraw: "Withdraw mUSDT", collateral: "Supply collateral",
-  release: "Withdraw collateral", borrow: "Borrow mUSDT", repay: "Repay mUSDT", leverage: "Borrow and swap into collateral",
+  supply: "Supply USDT", withdraw: "Withdraw USDT", collateral: "Supply collateral",
+  release: "Withdraw collateral", borrow: "Borrow USDT", repay: "Repay USDT", leverage: "Borrow and swap into collateral",
 };
 const amountLabel = (value: bigint | undefined) =>
   value === undefined ? "—" : Number(formatEther(value)).toLocaleString("en-US", { maximumFractionDigits: 6 });
@@ -128,7 +128,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
         const isSupply = action === "supply";
         const target = isSupply ? debtVault : collateral;
         const token = isSupply ? stable : stockToken;
-        const symbol = isSupply ? "mUSDT" : `m${stock}`;
+        const symbol = isSupply ? "USDT" : `m${stock}`;
         const balance = await client.readContract({ address: token, abi: erc20Abi, functionName: "balanceOf", args: [address] });
         if (amount > balance) {
           throw new Error(`Your connected wallet holds ${amountLabel(balance)} ${symbol}. Select the token you own or enter a smaller amount.`);
@@ -208,7 +208,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   const tabNames: Record<Action, string> = { supply: "Supply", withdraw: "Withdraw", borrow: "Borrow", repay: "Repay", collateral: "Supply", release: "Withdraw", leverage: "Leverage" };
   const personal = (value: bigint | undefined) => address ? amountLabel(value) : "—";
   const selected = data?.rows.find(row => row.id === stock);
-  const unit = action === "collateral" || action === "release" ? `m${stock}` : "mUSDT";
+  const unit = action === "collateral" || action === "release" ? `m${stock}` : "USDT";
   const collateralValue = data ? data.collateral * data.price / 10n ** 18n : undefined;
   const totalCollateral = data?.rows.reduce((sum, row) => sum + row.deposited * row.price / 10n ** 18n, 0n);
   const limit = data && collateralValue !== undefined ? collateralValue * BigInt(data.ltv) / 10000n : 0n;
@@ -216,7 +216,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   const min = (a: bigint, b: bigint) => a < b ? a : b;
   const available = !data ? undefined : action === "collateral" ? data.stockBalance : action === "release" ? (data.debt > 0n ? 0n : data.collateral) : action === "withdraw" ? min(data.supplied, data.liquidity) : action === "borrow" || action === "leverage" ? min(remaining, data.liquidity) : action === "repay" ? min(data.walletBalance, data.debt) : data.walletBalance;
   const health = !address || !data ? "—" : data.debt === 0n ? "No debt" : data.health && data.health[1] > 0n ? (Number(data.health[0]) / Number(data.health[1])).toFixed(2) : "Unavailable";
-  const capLabel = (raw: number | undefined) => raw === undefined ? "—" : raw === 0 ? "Uncapped" : amountLabel(10n ** BigInt(raw & 63) * BigInt(raw >> 6) / 100n) + " mUSDT";
+  const capLabel = (raw: number | undefined) => raw === undefined ? "—" : raw === 0 ? "Uncapped" : amountLabel(10n ** BigInt(raw & 63) * BigInt(raw >> 6) / 100n) + " USDT";
   const sessionNames = ["Open", "Extended", "Overnight", "Weekend", "Halted", "Corporate action"];
   const changeAction = (next: Action) => { setAction(next); setInput(""); setRepayAll(false); setStatus(""); setHash(undefined); };
   const chooseStock = (next: StockId) => { setStock(next); setInput(""); setStatus(""); setHash(undefined); };
@@ -224,7 +224,7 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   const supplyBalance = action === "collateral" ? data?.stockBalance : data?.walletBalance;
   let supplyBalanceError = "";
   if (address && supplying && supplyBalance !== undefined) {
-    if (supplyBalance === 0n) supplyBalanceError = `Your wallet holds no ${unit}. ${action === "collateral" ? "Select the stock token you own from the collateral table." : "You need mUSDT in your wallet to supply this vault."}`;
+    if (supplyBalance === 0n) supplyBalanceError = `Your wallet holds no ${unit}. ${action === "collateral" ? "Select the stock token you own from the collateral table." : "You need USDT in your wallet to supply this vault."}`;
     else if (/^\d{1,35}(\.\d{1,18})?$/.test(input) && parseEther(input) > supplyBalance) supplyBalanceError = `You have ${amountLabel(supplyBalance)} ${unit}. Enter a smaller amount or use Max.`;
   }
   const borrowing = action === "borrow" || action === "leverage";
@@ -242,11 +242,11 @@ export default function EulerApp({ mode }: { mode: Mode }) {
     else if (marketBlock) borrowBlock = marketBlock;
     else if (data.collateral === 0n) borrowBlock = "Supply this stock as collateral before borrowing.";
     else if (available === 0n) borrowBlock = "No borrowing capacity is available for this position.";
-    else if (available !== undefined && /^\d{1,35}(\.\d{1,18})?$/.test(input) && parseEther(input) > available) borrowBlock = `Amount exceeds your current borrowing capacity of ${amountLabel(available)} mUSDT.`;
+    else if (available !== undefined && /^\d{1,35}(\.\d{1,18})?$/.test(input) && parseEther(input) > available) borrowBlock = `Amount exceeds your current borrowing capacity of ${amountLabel(available)} USDT.`;
   }
   const maxAmount = () => { if (available !== undefined) { setInput(formatEther(available)); if (action === "repay" && data && data.walletBalance >= data.debt) setRepayAll(true); } };
   const riskDetails = <dl className={styles.details}>
-    <div><dt>Pool liquidity</dt><dd>{amountLabel(data?.liquidity)} mUSDT</dd></div>
+    <div><dt>Pool liquidity</dt><dd>{amountLabel(data?.liquidity)} USDT</dd></div>
     <div><dt>Utilisation</dt><dd>{data ? (data.utilization * 100).toFixed(1) + "%" : "—"}</dd></div>
     <div><dt>Supply cap</dt><dd>{capLabel(data?.caps[0])}</dd></div>
     <div><dt>Shared borrow cap</dt><dd>{capLabel(data?.caps[1])}</dd></div>
@@ -255,11 +255,11 @@ export default function EulerApp({ mode }: { mode: Mode }) {
 
   return <main id="app-main" tabIndex={-1} className={styles.page}>
     <section className={styles.hero}><div className="wrap">
-      <div className="app-heading"><h1>{overview ? <>Your <em>dashboard.</em></> : earn ? <>Earn <em>with mUSDT.</em></> : mode === "leverage" ? <>Build <em>your position.</em></> : <>Borrow <em>against stocks.</em></>}</h1>
-        {overview && <div className={styles.links}><Link href="/app/earn">Supply mUSDT</Link><Link href="/app/borrow">Borrow mUSDT</Link></div>}
+      <div className="app-heading"><h1>{overview ? <>Your <em>dashboard.</em></> : earn ? <>Earn <em>with USDT.</em></> : mode === "leverage" ? <>Build <em>your position.</em></> : <>Borrow <em>against stocks.</em></>}</h1>
+        {overview && <div className={styles.links}><Link href="/app/earn">Supply USDT</Link><Link href="/app/borrow">Borrow USDT</Link></div>}
       </div>
       <dl className={`${styles.stats} ${overview ? styles.statsWide : ""}`}>
-        {overview ? <><div className={styles.highlight}><dt>Net position · mUSDT</dt><dd>{personal(data && totalCollateral !== undefined ? data.supplied + totalCollateral - data.debt : undefined)}</dd></div><div><dt>Collateral · demo value</dt><dd>{personal(totalCollateral)}</dd></div><div><dt>Debt · mUSDT</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Supplied · mUSDT</dt><dd>{personal(data?.supplied)}</dd></div></> : earn ? <><div><dt>Your supplied mUSDT</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet mUSDT</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Collateral · demo mUSDT value</dt><dd>{personal(totalCollateral)}</dd></div><div><dt>Debt (mUSDT)</dt><dd>{personal(data?.debt)}</dd></div></>}
+        {overview ? <><div className={styles.highlight}><dt>Net position · USDT</dt><dd>{personal(data && totalCollateral !== undefined ? data.supplied + totalCollateral - data.debt : undefined)}</dd></div><div><dt>Collateral · demo value</dt><dd>{personal(totalCollateral)}</dd></div><div><dt>Debt · USDT</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Supplied · USDT</dt><dd>{personal(data?.supplied)}</dd></div></> : earn ? <><div><dt>Your supplied USDT</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet USDT</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Collateral · demo USDT value</dt><dd>{personal(totalCollateral)}</dd></div><div><dt>Debt (USDT)</dt><dd>{personal(data?.debt)}</dd></div></>}
       </dl>
     </div></section>
     <div className={`wrap ${styles.content}`}>
@@ -267,24 +267,24 @@ export default function EulerApp({ mode }: { mode: Mode }) {
         {market.isError && <div role="alert" className={styles.notice}>Market data could not be loaded. <button type="button" onClick={() => void market.refetch()}>Retry</button></div>}
         {overview ? <div className={styles.overview}>
           <section className={styles.panel}><header className={styles.panelHead}><h2>Borrow position</h2><span>Stock collateral</span></header><div className={styles.body}>
-            {!address ? <p>Connect your wallet to view your borrow position.</p> : !data ? <p>Loading your position…</p> : <>{data.rows.filter(row => row.deposited > 0n).map(row => <div className={styles.positionRow} key={row.id}><span className={styles.asset}><TokenIcon symbol={row.id} /><strong>m{row.id}</strong></span><span>{amountLabel(row.deposited)} supplied</span></div>)}{totalCollateral === 0n && data.debt === 0n && <p>No collateral or debt yet.</p>}<dl className={styles.details}><div><dt>Debt</dt><dd>{personal(data.debt)} mUSDT</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></dl></>}
+            {!address ? <p>Connect your wallet to view your borrow position.</p> : !data ? <p>Loading your position…</p> : <>{data.rows.filter(row => row.deposited > 0n).map(row => <div className={styles.positionRow} key={row.id}><span className={styles.asset}><TokenIcon symbol={row.id} /><strong>m{row.id}</strong></span><span>{amountLabel(row.deposited)} supplied</span></div>)}{totalCollateral === 0n && data.debt === 0n && <p>No collateral or debt yet.</p>}<dl className={styles.details}><div><dt>Debt</dt><dd>{personal(data.debt)} USDT</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></dl></>}
             <Link className={styles.outlineLink} href="/app/borrow">Manage collateral</Link></div></section>
-          <section className={styles.panel}><header className={styles.panelHead}><h2>Earn position</h2><span>mUSDT pool</span></header><div className={styles.body}><p>{!address ? "Connect your wallet to view your deposits." : data?.supplied === 0n ? "No mUSDT supplied yet." : `${personal(data?.supplied)} mUSDT supplied`}</p><dl className={styles.details}><div><dt>Wallet mUSDT</dt><dd>{personal(data?.walletBalance)}</dd></div><div><dt>Supply APR · variable</dt><dd>{data ? data.supplyApr.toFixed(2) + "%" : "—"}</dd></div></dl><Link className={styles.outlineLink} href="/app/earn">Manage deposits</Link></div></section>
+          <section className={styles.panel}><header className={styles.panelHead}><h2>Earn position</h2><span>USDT pool</span></header><div className={styles.body}><p>{!address ? "Connect your wallet to view your deposits." : data?.supplied === 0n ? "No USDT supplied yet." : `${personal(data?.supplied)} USDT supplied`}</p><dl className={styles.details}><div><dt>Wallet USDT</dt><dd>{personal(data?.walletBalance)}</dd></div><div><dt>Supply APR · variable</dt><dd>{data ? data.supplyApr.toFixed(2) + "%" : "—"}</dd></div></dl><Link className={styles.outlineLink} href="/app/earn">Manage deposits</Link></div></section>
         </div> : <div className={styles.workspace}>
           <section className={styles.panel}>
-            <header className={styles.panelHead}><h2>{earn ? "mUSDT pool" : "Collateral"}</h2><span>{earn ? "One shared reserve" : "One collateral per new loan"}</span></header>
+            <header className={styles.panelHead}><h2>{earn ? "USDT pool" : "Collateral"}</h2><span>{earn ? "One shared reserve" : "One collateral per new loan"}</span></header>
             <div className={styles.tableScroll}>
-              {earn ? <table className={styles.table}><thead><tr><th>Asset</th><th>Supply APR</th><th>Borrow APR</th><th>Available</th></tr></thead><tbody><tr className={styles.selected}><td><span className={styles.asset}><TokenIcon symbol="USDT" /><span><strong>mUSDT</strong><small>Euler lending vault</small></span></span></td><td className={styles.blue}>{data ? data.supplyApr.toFixed(2) + "%" : "—"}</td><td>{data ? data.borrowApr.toFixed(2) + "%" : "—"}</td><td>{amountLabel(data?.liquidity)}</td></tr></tbody></table> : <table className={styles.table}><thead><tr><th>Stock</th><th>Demo price</th><th>Borrow LTV</th><th>Status</th><th>Liq. threshold</th></tr></thead><tbody>
+              {earn ? <table className={styles.table}><thead><tr><th>Asset</th><th>Supply APR</th><th>Borrow APR</th><th>Available</th></tr></thead><tbody><tr className={styles.selected}><td><span className={styles.asset}><TokenIcon symbol="USDT" /><span><strong>USDT</strong><small>Euler lending vault</small></span></span></td><td className={styles.blue}>{data ? data.supplyApr.toFixed(2) + "%" : "—"}</td><td>{data ? data.borrowApr.toFixed(2) + "%" : "—"}</td><td>{amountLabel(data?.liquidity)}</td></tr></tbody></table> : <table className={styles.table}><thead><tr><th>Stock</th><th>Demo price</th><th>Borrow LTV</th><th>Status</th><th>Liq. threshold</th></tr></thead><tbody>
                 {STOCKS.map(item => { const row = data?.rows.find(row => row.id === item.id); return <tr key={item.id} className={stock === item.id ? styles.selected : ""}>
                   <td><button type="button" className={styles.assetButton} aria-pressed={stock === item.id} disabled={busy} onClick={() => chooseStock(item.id)}><TokenIcon symbol={item.id} size={32} /><span><strong>m{item.id}</strong><small>{item.name}</small></span></button></td>
                   <td>{row ? Number(formatEther(row.price)).toFixed(2) : "—"}</td><td className={styles.blue}>{row ? row.ltv / 100 + "%" : "—"}</td><td>{row ? sessionNames[row.session] ?? "Unknown" : "—"}<small>{row ? row.ltv === 0 ? "Borrowing paused" : "Borrowing open" : "Loading"}</small></td><td>{row ? row.threshold / 100 + "%" : "—"}</td>
                 </tr>; })}
               </tbody></table>}
             </div>
-            {earn && <div className={styles.body}><dl className={styles.details}><div><dt>Total supplied</dt><dd>{amountLabel(data?.totalAssets)} mUSDT</dd></div><div><dt>Total borrowed</dt><dd>{amountLabel(data?.totalBorrows)} mUSDT</dd></div></dl>{riskDetails}<p className={styles.muted}>All five collateral markets borrow from this shared mUSDT vault.</p></div>}
+            {earn && <div className={styles.body}><dl className={styles.details}><div><dt>Total supplied</dt><dd>{amountLabel(data?.totalAssets)} USDT</dd></div><div><dt>Total borrowed</dt><dd>{amountLabel(data?.totalBorrows)} USDT</dd></div></dl>{riskDetails}<p className={styles.muted}>All five collateral markets borrow from this shared USDT vault.</p></div>}
           </section>
           <form onSubmit={submit} className={styles.ticket} aria-busy={busy}>
-            <header className={styles.ticketHead}><span className={styles.asset}><TokenIcon symbol={earn ? "USDT" : stock} size={36} /><strong>{earn ? "mUSDT pool" : `m${stock} / mUSDT`}</strong></span><span className={styles.apr}>{earn ? "Supply APR" : "Borrow APR"}<strong>{data ? (earn ? data.supplyApr : data.borrowApr).toFixed(2) + "%" : "—"}</strong></span></header>
+            <header className={styles.ticketHead}><span className={styles.asset}><TokenIcon symbol={earn ? "USDT" : stock} size={36} /><strong>{earn ? "USDT pool" : `m${stock} / USDT`}</strong></span><span className={styles.apr}>{earn ? "Supply APR" : "Borrow APR"}<strong>{data ? (earn ? data.supplyApr : data.borrowApr).toFixed(2) + "%" : "—"}</strong></span></header>
             <div className={styles.body}>
               {!earn && data?.ltv === 0 && <div className={styles.notice}><strong>New borrowing is paused.</strong> {marketBlock}</div>}
               {address && data && data.eligibility <= BigInt(Math.floor(Date.now() / 1000)) && !earn && <div className={styles.notice}>This wallet needs demo eligibility from the market administrator.</div>}
@@ -292,8 +292,8 @@ export default function EulerApp({ mode }: { mode: Mode }) {
               <div className={styles.amountHeading}><label htmlFor="euler-amount">Amount</label><span>{personal(available)} {unit} available</span></div>
               <div className={styles.amountBox}><input id="euler-amount" inputMode="decimal" autoComplete="off" placeholder="0.00" value={input} disabled={busy || (action === "repay" && repayAll)} onChange={event => setInput(event.target.value)} aria-describedby="amount-help" /><span>{unit}</span><button type="button" onClick={maxAmount} disabled={!address || busy || available === undefined || (borrowing && !!marketBlock)}>Max</button></div>
               {action === "repay" && <label className={styles.checkbox}><input type="checkbox" checked={repayAll} disabled={busy} onChange={event => setRepayAll(event.target.checked)} />Repay all accrued debt</label>}
-              <p id="amount-help" className={styles.help}>{supplyBalanceError || borrowBlock || (!address ? "Connect your wallet to view balances and continue." : action === "release" && data && data.debt > 0n ? "Repay all debt before withdrawing collateral." : action === "borrow" ? "Supply stock collateral first, then borrow mUSDT." : action === "leverage" ? "Borrow mUSDT, swap it into this stock, and deposit the purchased collateral." : action === "repay" ? "Repay all includes interest accrued up to repayment." : `Enter the amount of ${unit} to ${tabNames[action].toLowerCase()}.`)}</p>
-              <div className={styles.position}><p>CURRENT POSITION</p><dl className={styles.details}>{earn ? <><div><dt>Your supplied mUSDT</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet mUSDT</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Selected collateral · mUSDT value</dt><dd>{personal(collateralValue)}</dd></div><div><dt>Borrow limit · {data ? data.ltv / 100 : "—"}% LTV</dt><dd>{address && data ? amountLabel(limit) : "—"} mUSDT</dd></div><div><dt>Debt (mUSDT)</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></>}</dl></div>
+              <p id="amount-help" className={styles.help}>{supplyBalanceError || borrowBlock || (!address ? "Connect your wallet to view balances and continue." : action === "release" && data && data.debt > 0n ? "Repay all debt before withdrawing collateral." : action === "borrow" ? "Supply stock collateral first, then borrow USDT." : action === "leverage" ? "Borrow USDT, swap it into this stock, and deposit the purchased collateral." : action === "repay" ? "Repay all includes interest accrued up to repayment." : `Enter the amount of ${unit} to ${tabNames[action].toLowerCase()}.`)}</p>
+              <div className={styles.position}><p>CURRENT POSITION</p><dl className={styles.details}>{earn ? <><div><dt>Your supplied USDT</dt><dd>{personal(data?.supplied)}</dd></div><div><dt>Wallet USDT</dt><dd>{personal(data?.walletBalance)}</dd></div></> : <><div><dt>Selected collateral · USDT value</dt><dd>{personal(collateralValue)}</dd></div><div><dt>Borrow limit · {data ? data.ltv / 100 : "—"}% LTV</dt><dd>{address && data ? amountLabel(limit) : "—"} USDT</dd></div><div><dt>Debt (USDT)</dt><dd>{personal(data?.debt)}</dd></div><div><dt>Health factor</dt><dd>{health}</dd></div></>}</dl></div>
               {address && chainId !== chain.id ? <button className={styles.submit} type="button" onClick={() => switchChain({ chainId: chain.id })}>Switch to HashKey Testnet</button> : <button className={styles.submit} type="submit" disabled={!address || !wallet || busy || !data || market.isError || !!supplyBalanceError || !!borrowBlock}>{busy ? "Transaction in progress…" : actions[action]}</button>}
               <div role="status" className={styles.status}>{status} {hash && <a href={`${chain.blockExplorers.default.url}/tx/${hash}`}>View transaction</a>}</div>
               <details className={styles.disclosure}><summary>{earn ? "Pool details" : "Risk and market details"}</summary>{riskDetails}<p>Mock assets and synthetic prices. Rates are variable. Borrow limits also depend on eligibility and shared vault capacity.</p><a href={`${chain.blockExplorers.default.url}/address/${deployment.debtVault}`} target="_blank" rel="noreferrer">View vault on HashKey Explorer</a></details>
