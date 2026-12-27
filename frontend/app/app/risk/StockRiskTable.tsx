@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { STOCKS } from "../markets";
 import { parseOverview, type RiskOverview } from "../../../src/lib/risk/contracts";
+import TokenIcon from "../../components/TokenIcon";
 
 const title = (text: string) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
@@ -72,7 +73,7 @@ export default function StockRiskTable() {
           const available = row?.status === "available" ? row : null;
           const outdated = available && (stale || now - Date.parse(available.as_of) > 20_000);
           return <tr key={market.id}>
-            <th scope="row"><span className="stock-identity">{market.symbol}</span><span className="stock-detail">{market.name}</span></th>
+            <th scope="row"><span className="stock-identity"><TokenIcon symbol={market.id} size={28} />{market.symbol}</span><span className="stock-detail">{market.name}</span></th>
             <td>{available ? <div className="stock-health"><strong>{available.health_score.toFixed(1)}</strong><meter min={0} max={100} value={available.health_score} aria-label={`${market.symbol} health score`} /></div> : <span className="stock-detail">—</span>}</td>
             <td>{available ? <span className={`stock-risk-badge stock-risk-${available.category.toLowerCase()}`}>{title(available.category)}{outdated ? " · stale" : ""}</span> : <span className="stock-risk-badge">{pending && !data ? "Loading" : row ? "Unavailable" : data ? "No coverage" : "Unavailable"}</span>}</td>
             <td>{available ? <div className="stock-factors">{available.factors.map(factor => <div key={factor.name} title={factor.description}>
