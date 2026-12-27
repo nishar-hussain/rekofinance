@@ -241,11 +241,9 @@ body:has(.loki-landing) {
   padding: 90px 0 80px;
 }
 .ll-orbit {
-  font-size: 210px;
-  line-height: 1;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  color: var(--cobalt);
+  display: block;
+  width: 100%;
+  height: auto;
   align-self: center;
   justify-self: center;
 }
@@ -311,40 +309,11 @@ body:has(.loki-landing) {
 }
 .ll-journey-heading > p { font-size: 15px; line-height: 1.8; margin: 30px 0 26px; color: #626c82; }
 .ll-path-art {
-  height: 230px;
-  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
   margin-top: 40px;
-  overflow: hidden;
-  background: repeating-linear-gradient(0deg, transparent, transparent 36px, #1d243314 37px, transparent 38px);
 }
-.ll-path-art:before {
-  content: "";
-  position: absolute;
-  left: 12%;
-  bottom: -110px;
-  width: 70%;
-  height: 300px;
-  border: 1px solid #112d9460;
-  border-radius: 50%;
-  transform: rotate(-45deg);
-}
-.ll-path-art span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  border: 1px solid #112d9440;
-  background: var(--cream);
-  width: 33px;
-  height: 33px;
-  border-radius: 50%;
-  font-family: monospace;
-  font-size: 10px;
-  color: var(--cobalt);
-}
-.ll-path-art span:first-child { left: 17%; bottom: 20px; }
-.ll-path-art span:nth-child(2) { left: 36%; bottom: 92px; }
-.ll-path-art span:nth-child(3) { left: 65%; bottom: 157px; }
-.ll-path-art > svg { position: absolute; right: 0; top: 0; color: var(--cobalt); }
 .ll-steps { list-style: none; padding: 0; margin: 0; }
 .ll-steps li { border-top: 1px solid #1d243340; padding: 25px 0 32px; }
 .ll-steps .ll-mono { color: #6a746a; }
@@ -1039,7 +1008,7 @@ body:has(.loki-landing) {
   .ll-sessions-grid { gap: 28px; }
   .ll-stock-picks { grid-template-columns: repeat(3, 1fr); }
   .ll-manifesto-grid { gap: 30px; padding: 65px 0; }
-  .ll-orbit { font-size: 160px; }
+  .ll-orbit { width: 100%; }
   .ll-agents-grid,
   .ll-developer-grid,
   .ll-faq-grid,
@@ -1100,7 +1069,7 @@ body:has(.loki-landing) {
   .ll-stock-picks { grid-template-columns: repeat(2, 1fr); }
   .loki-landing h2 { font-size: clamp(40px, 10vw, 62px); letter-spacing: -0.055em; }
   .ll-manifesto-grid { grid-template-columns: 1fr; gap: 27px; padding: 35px 0 40px; }
-  .ll-orbit { font-size: 86px; justify-self: start; }
+  .ll-orbit { width: 100%; justify-self: stretch; }
   .ll-manifesto-grid h2 { margin-bottom: 24px; }
   .ll-manifesto-grid p { font-size: 14px; line-height: 1.8; }
   .ll-text-link,
@@ -1118,7 +1087,7 @@ body:has(.loki-landing) {
   .ll-product-caption > span:last-child { display: block; margin-top: 8px; font-size: 10px; }
   .ll-journey-grid { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; }
   .ll-journey-heading > p { font-size: 13px; margin-top: 23px; }
-  .ll-path-art { display: none; }
+  .ll-path-art { margin-top: 28px; }
   .ll-steps h3 { font-size: 29px; }
   .ll-steps p { font-size: 12px; }
   .ll-steps li:last-child { padding-bottom: 0; }

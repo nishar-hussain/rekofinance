@@ -96,7 +96,14 @@ export default function Home() {
             <span className="ll-mono">LESS FRICTION. MORE POSSIBILITY.</span>
           </div>
           <div className="ll-manifesto-grid">
-            <span className="ll-orbit" aria-hidden="true">✳</span>
+            <Image
+              className="ll-orbit"
+              src="/images/bull-charge.jpg"
+              alt="A black bull charging through snow"
+              width={736}
+              height={518}
+              sizes="(max-width: 700px) 100vw, 420px"
+            />
             <div>
               <h2>
                 Collateral posted.
@@ -193,12 +200,14 @@ export default function Home() {
               <Link className="ll-text-link" href="/docs">
                 See how it fits together <IconArrowUpRight size={16} />
               </Link>
-              <div className="ll-path-art" aria-hidden="true">
-                <span>01</span>
-                <span>02</span>
-                <span>03</span>
-                <IconArrowUpRight size={55} strokeWidth={1} />
-              </div>
+              <Image
+                className="ll-path-art"
+                src="/images/market-collage.jpg"
+                alt="A blue collage of a banknote portrait, market charts, a Wall Street sign, and a stone keep"
+                width={735}
+                height={385}
+                sizes="(max-width: 700px) 100vw, 420px"
+              />
             </div>
             <ol className="ll-steps">
               <li>
