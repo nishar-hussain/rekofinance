@@ -91,38 +91,26 @@
 .dashActions a:first-child { background: #112d94; color: white; }
 .dashActions a:last-child, .dashLink { border: 1px solid light-dark(#1d243333, #304776); color: light-dark(#112d94, #a6beff); background: light-dark(#fffdf8, #111f42); }
 .dashStats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
-.dashStats > div, .dashCard, .dashMarket { border: 1px solid light-dark(#1d243322, #304776); background: light-dark(#fffdf8, #111f42); }
+.dashStats > div, .dashCard { border: 1px solid light-dark(#1d243322, #304776); background: light-dark(#fffdf8, #111f42); }
 .dashStats > div { padding: 16px 18px; }
 .dashStats dt { color: light-dark(#626c82, #b9caec); font-size: 13px; }
 .dashStats dd { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 32px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .dashBody { padding: 8px 0 40px; }
 .dashGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .dashCard { display: flex; flex-direction: column; min-height: 100%; padding: 22px 20px; }
-.dashCard header, .dashMarkets header { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
-.dashCard h2, .dashMarkets h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+.dashCard header { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+.dashCard h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
 .dashCard h2 { font-size: 32px; }
-.dashMarkets h2 { font-size: clamp(36px, 4.4vw, 56px); }
-.dashCard header span, .dashMarkets header > p { max-width: 280px; color: light-dark(#626c82, #b9caec); font-size: 14px; line-height: 1.6; text-decoration: none; }
+.dashCard header span { max-width: 280px; color: light-dark(#626c82, #b9caec); font-size: 14px; line-height: 1.6; text-decoration: none; }
 .dashCard p { margin: 16px 0 0; color: light-dark(#626c82, #b9caec); line-height: 1.6; }
 .dashRow { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 16px; }
-.dashRow small, .dashMarket small { display: block; margin-top: 2px; color: light-dark(#626c82, #b9caec); font-size: 12px; }
+.dashRow small { display: block; margin-top: 2px; color: light-dark(#626c82, #b9caec); font-size: 12px; }
 .dashDetails { margin: 18px 0 0; }
 .dashDetails > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid light-dark(#1d243314, #304776); font-size: 14px; }
 .dashDetails dt { color: light-dark(#626c82, #b9caec); }
 .dashDetails dd { margin: 0; font-variant-numeric: tabular-nums; }
 .dashLink { margin-top: auto; align-self: flex-start; }
 .dashCard .dashLink { padding-top: 18px; }
-.dashMarkets { margin-top: 42px; }
-.dashMarkets h2 { margin-top: 8px; }
-.dashMarketGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-.dashMarket { display: block; min-height: 168px; padding: 18px 16px 16px; color: inherit; text-decoration: none; }
-.dashMarketTop { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
-.dashMarket strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 400; letter-spacing: -.02em; }
-.dashMarket > span:not(.dashMarketTop) { display: block; margin-top: 6px; font: 10px ui-monospace, monospace; letter-spacing: .04em; color: light-dark(#6a746a, #b9caec); }
-.dashMarket b { display: block; margin-top: 10px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
-.dashMarket em { display: block; margin-top: 8px; font-style: normal; font-size: 13px; }
-.dashMarketDebt { background: #112d94; border-color: #112d94; color: white; }
-.dashMarketDebt > span:not(.dashMarketTop), .dashMarketDebt em, .dashMarketDebt small { color: #d6def4; }
 .dashFoot { margin: 28px 0 0; color: light-dark(#626c82, #b9caec); font-size: 13px; }
 .overview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px; }
 .positionRow { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 18px; font-size: 14px; }
@@ -131,5 +119,5 @@
 .links { display: flex; gap: 8px; margin-bottom: 20px; }
 .links a:first-child { background: var(--blue); color: var(--on-blue); }
 @media (max-width: 1100px) { .workspace { grid-template-columns: minmax(0,1fr); } .ticket { width: 100%; max-width: 620px; justify-self: end; } }
-@media (max-width: 900px) { .dashHead, .dashGrid, .dashMarketGrid, .dashStats { grid-template-columns: minmax(0, 1fr); } .dashHead, .dashMarkets header { display: grid; } .dashStats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashMarketGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .overview { grid-template-columns: minmax(0,1fr); gap: 20px; } .dashMarketGrid, .dashStats { grid-template-columns: minmax(0, 1fr); } .statsWide { grid-template-columns: repeat(2,minmax(0,1fr)); } .statsWide > div:nth-child(3) { border-left: 0; } .statsWide > div:nth-child(n+3) { border-top: 1px solid var(--rule); } .ticketHead .asset { font-size: 18px; } .table { font-size: 13px; } .stats dt { font-size: 12px; } .stats dd { font-size: 23px; } .tabs { gap: 3px; } .tabs button { padding-inline: 7px; } .toolbar, .quote { flex-direction: column; align-items: stretch; } .toolbar p { max-width: none; } .quote svg { width: 100%; } }
+@media (max-width: 900px) { .dashHead, .dashGrid, .dashStats { grid-template-columns: minmax(0, 1fr); } .dashHead { display: grid; } .dashStats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .overview { grid-template-columns: minmax(0,1fr); gap: 20px; } .dashStats { grid-template-columns: minmax(0, 1fr); } .statsWide { grid-template-columns: repeat(2,minmax(0,1fr)); } .statsWide > div:nth-child(3) { border-left: 0; } .statsWide > div:nth-child(n+3) { border-top: 1px solid var(--rule); } .ticketHead .asset { font-size: 18px; } .table { font-size: 13px; } .stats dt { font-size: 12px; } .stats dd { font-size: 23px; } .tabs { gap: 3px; } .tabs button { padding-inline: 7px; } .toolbar, .quote { flex-direction: column; align-items: stretch; } .toolbar p { max-width: none; } .quote svg { width: 100%; } }

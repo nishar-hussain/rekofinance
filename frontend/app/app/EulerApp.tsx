@@ -293,7 +293,6 @@ export default function EulerApp({ mode }: { mode: Mode }) {
   </dl>;
 
   const posted = data?.rows.filter(row => row.deposited > 0n) ?? [];
-  const preview = STOCKS.slice(0, 5);
   const net = data && totalCollateral !== undefined ? data.supplied + totalCollateral - data.debt : undefined;
 
   if (overview) return <main id="app-main" tabIndex={-1} className={styles.dashboard} data-dashboard="">
@@ -333,39 +332,6 @@ export default function EulerApp({ mode }: { mode: Mode }) {
             <Link className={styles.dashLink} href="/app/earn">Open earn</Link>
           </section>
         </div>
-        <section className={styles.dashMarkets}>
-          <header>
-            <div>
-              <p className={styles.dashEyebrow}>THE COLLATERAL SET</p>
-              <h2>Pick a stock.<br />Keep the exposure.</h2>
-            </div>
-            <p>Each account posts one stock. Open Borrow to use any of the {STOCKS.length} listed names.</p>
-          </header>
-          <div className={styles.dashMarketGrid}>
-            {preview.map(item => {
-              const row = data?.rows.find(entry => entry.id === item.id);
-              const price = row ? Number(formatEther(row.price)) : item.priceCents / 100;
-              const change = "changeBps" in item ? item.changeBps : 0;
-              return <Link className={styles.dashMarket} href="/app/borrow" key={item.id}>
-                <span className={styles.dashMarketTop}>
-                  <TokenIcon symbol={item.id} size={28} />
-                  <PriceChart values={priceSeries(item.id, Math.round(price * 100), change)} changeBps={change} label={`${stockLabel(item.id)} price chart`} />
-                </span>
-                <strong>{item.name}</strong>
-                <span>{stockLabel(item.id)}</span>
-                <b>${price.toFixed(2)}</b>
-                <em className={change > 0 ? styles.up : change < 0 ? styles.down : ""}>{formatDayChange(change)}</em>
-              </Link>;
-            })}
-            <Link className={`${styles.dashMarket} ${styles.dashMarketDebt}`} href="/app/earn">
-              <span className={styles.dashMarketTop}><TokenIcon symbol="USDC" size={28} /><small>SHARED LIQUIDITY</small></span>
-              <strong>USDC</strong>
-              <span>Debt vault</span>
-              <b>{amountLabel(data?.liquidity)} USDC</b>
-              <em>Borrow asset</em>
-            </Link>
-          </div>
-        </section>
       </>}
       <p className={styles.dashFoot}>Live on Ink Sepolia. Stock prices are mock testnet quotes. Borrowing uses USDC.</p>
     </div>
