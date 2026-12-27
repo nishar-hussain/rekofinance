@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./blueprint.css";
+import { Chivo_Mono } from "next/font/google";
+import "./landing.css";
 import { THEME_COLORS, themeInitScript } from "../theme";
 
 const instrumentSans = localFont({
@@ -19,11 +20,18 @@ const instrumentSerif = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
+const chivoMono = Chivo_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-chivo-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  icons: { icon: "/icon", apple: "/icon" },
-  title: "Loki Finance | Market-aware lending for tokenized stocks",
+  icons: { icon: "/brand/reko-icon.png", apple: "/brand/reko-icon.png" },
+  title: "Reko Finance — Lending, on your terms",
   description:
-    "Loki Finance uses Euler Vault Kit on HashKey Chain Testnet. Borrowing limits follow US stock market hours.",
+    "Borrow USDT against tokenized stocks on Ink Mainnet. Keep your stock exposure while session limits follow US market hours.",
 };
 
 export const viewport: Viewport = {
@@ -34,7 +42,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${chivoMono.variable}`}
+    >
       <head>
         <meta id="blue-theme-color" name="theme-color" content={THEME_COLORS.light} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

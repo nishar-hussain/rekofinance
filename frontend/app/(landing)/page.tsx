@@ -1,280 +1,390 @@
 import Image from "next/image";
 import Link from "next/link";
-import MarketStatusExplorer from "../components/MarketStatusExplorer";
-import SiteNav from "../components/SiteNav";
-import BrandLogo from "../components/BrandLogo";
-import TokenIcon from "../components/TokenIcon";
+import IntegrationCode from "./IntegrationCode";
+import LandingMotion from "./LandingMotion";
+import LandingNav from "./LandingNav";
+import LandingToken from "./LandingToken";
+import MarketsStrip from "./MarketsStrip";
+import ProductExperience from "./ProductExperience";
+import SessionChart from "./SessionChart";
 import {
-  IconArrow,
-  IconDoc,
-  IconHalt,
-  IconOracle,
-  IconMarketStatus,
-  IconShield,
-  IconSplit,
-  IconSteps,
-} from "../components/Icons";
+  IconArrowDown,
+  IconArrowRight,
+  IconArrowUpRight,
+  IconCheck,
+  IconPlus,
+} from "./LandingIcons";
+import { LANDING_STOCKS } from "./landing-markets";
 
-const STEPS = [
+const QUESTIONS = [
   {
-    title: "Check eligibility",
-    body: "To borrow, your wallet needs a valid approval for the bStock you want to use as collateral.",
+    q: "What does Reko Finance actually do?",
+    a: "Reko lets a wallet post one stock as collateral and borrow USDT from a shared Euler vault on Ink Mainnet. Borrowing limits follow the stock and the US market session.",
   },
   {
-    title: "Supply a bStock",
-    body: "Deposit a mock Tesla, NVIDIA, QQQ, SpaceX or Alphabet token as collateral in Loki’s Euler vaults on HashKey Chain Testnet. Each account uses one collateral stock.",
+    q: "Do I need a wallet?",
+    a: "Yes. Supply, borrow, repay and withdraw are wallet transactions on Ink Mainnet. Gas is paid in ETH. The landing demo does not send a transaction.",
   },
   {
-    title: "Borrow USDT",
-    body: "Your borrowing limit depends on your collateral value, the stock’s market status, the remaining debt cap for that stock and the USDT available in the pool.",
+    q: "Can I use more than one stock as collateral?",
+    a: "Each account uses one collateral stock at a time. The markets include Tesla, NVIDIA, QQQ, SpaceX and Alphabet.",
   },
   {
-    title: "Monitor your position",
-    body: "Track your health factor as prices and debt change. A position can be liquidated when its health factor falls below 1 and the pool can value and transfer the collateral.",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: <IconMarketStatus />,
-    title: "Lower borrowing limits outside regular hours",
-    body: "Loki lowers each stock’s loan-to-value limit after the regular session. That limit also applies if you withdraw collateral while you still owe USDT. With prices and debt held fixed, a session change leaves your health factor the same.",
+    q: "What happens outside regular US market hours?",
+    a: "Session loan-to-value limits tighten after the regular session. With prices and debt held fixed, a session change leaves health the same. The current session LTVs are 50%, 46%, 40% and 35%.",
   },
   {
-    icon: <IconOracle />,
-    title: "Stricter price checks for new loans",
-    body: "The testnet vaults use synthetic stock prices and mock USDT. A valid price gap can affect an existing loan’s health as soon as it appears in the feed. A large gap pauses new borrowing against the stock until an admin accepts a fresh price.",
+    q: "When can I withdraw collateral?",
+    a: "Collateral stays locked while any debt remains. Repay the loan in full, then withdraw the stock shares from the collateral vault.",
   },
   {
-    icon: <IconSplit />,
-    title: "Stock splits",
-    body: "A 2-for-1 split can halve the displayed share price while doubling the number of shares shown. The keeper marks the stock CORP_ACTION ahead of a known split. This blocks new borrowing for that stock, and a changed multiplier stops pricing until the admin accepts a round that reflects it.",
+    q: "Is this live mainnet lending?",
+    a: "Yes. Reko Finance is live on Ink Mainnet. Borrowers post stock collateral and draw USDT from the shared vault.",
   },
-  {
-    icon: <IconHalt />,
-    title: "Trading halts, per stock",
-    body: "When Tesla is halted, Loki blocks new Tesla-backed loans and withdrawals of Tesla collateral that still backs a loan. Borrowers can repay in USDT. Other eligible stocks can still draw from the shared reserve when USDT is available.",
-  },
-  {
-    icon: <IconShield />,
-    title: "Eligibility and keeper checks",
-    body: "Loki requires a valid approval for the borrowing wallet and stock. If monitoring lapses, new loans pause. Borrowers with debt can still withdraw within the current loan-to-value limit if the pool has valid prices and no active halt, corporate action or guardian hold applies.",
-  },
-  {
-    icon: <IconSteps />,
-    title: "Liquidation with Euler",
-    body: "Euler uses collateral value and accrued debt to calculate your health factor. Below 1, a liquidator can repay debt and take collateral when price and transfer checks pass. Any shortfall affects the shared USDT reserve.",
-  },
-];
-
-const ROADMAP = [
-  {
-    tag: "Pool design",
-    title: "Shared USDT liquidity",
-    items: [
-      "One Euler debt vault and five collateral vaults",
-      "Synthetic stock pricing and borrowing limits for each stock and session",
-    ],
-    now: true,
-  },
-  {
-    tag: "Launch preparation",
-    title: "Eligibility and monitoring",
-    items: ["Wallet actions and market data from the deployed pool", "Automate eligibility, keeper reports and halt monitoring"],
-  },
-  {
-    tag: "Mainnet",
-    title: "Capped HashKey Chain deployment",
-    items: ["Calibrate launch limits against price gaps and liquidation depth", "Complete security review and confirm production license eligibility"],
-  },
-  {
-    tag: "Exploratory",
-    title: "Additional strategies",
-    items: ["Leveraged borrowing", "Shorting once borrowable stock-token supply exists"],
-  },
-];
-
-const DOCS = [
-  { href: "/docs#architecture", title: "Vault architecture", body: "Euler debt and collateral vaults, pricing and liquidation." },
-  { href: "/docs#deployment", title: "Testnet workspace", body: "The HashKey demo and its wallet flows." },
-  { href: "/docs/deployment", title: "Previous deployment", body: "Pool addresses, transaction records and contract roles." },
-  { href: "/docs/roadmap#design-decisions", title: "Design decisions", body: "How the project direction evolved." },
 ];
 
 export default function Home() {
   return (
-    <>
-      <a className="skip" href="#main">Skip to content</a>
-      <SiteNav />
-
-      <main id="main" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="wrap hero-sheet">
-            <div className="hero-copy">
-              <p className="eyebrow">Stock-backed lending on HashKey Chain Testnet</p>
-              <h1 id="hero-title">
-                <span>Borrow against tokenized stocks.</span> <em>Keep your stock exposure.</em>
-              </h1>
-              <p className="lead">
-                Loki uses Euler vaults to demonstrate lending against stock tokens on HashKey Chain Testnet. Borrowing limits are set per stock and tighten outside regular US market hours.
-              </p>
-              <div className="ctas">
-                <Link className="btn" href="/app/simplified">Try in Simplified Mode <IconArrow /></Link>
-                <Link className="text-link" href="/docs#architecture">Read the architecture <IconArrow /></Link>
-              </div>
-            </div>
-
-            <div className="market-window">
-              <figure className="market-clock" id="problem">
-                <figcaption>
-                  <strong>Trading hours</strong>
-                  <span>Weekday · US Eastern</span>
-                </figcaption>
-                <p className="sr-only">
-                  The regular US stock session runs from 9:30 a.m. to 4 p.m. Eastern on weekdays. Tokenized stocks
-                  can trade around the clock, including weekends.
-                </p>
-                <div className="clock-rows" aria-hidden="true">
-                  <span>US stocks <small>Regular session</small></span>
-                  <div className="clock-rail clock-rail-stock"><i /></div>
-                  <span>Tokenized stocks <small>24/7</small></span>
-                  <div className="clock-rail clock-rail-token"><i /></div>
-                  <div className="clock-axis">
-                    <span>00:00</span><span>09:30</span><span>16:00</span><span>24:00</span>
-                  </div>
-                </div>
-              </figure>
-            </div>
+    <div className="loki-landing">
+      <a className="ll-skip" href="#main">Skip to content</a>
+      <LandingMotion />
+      <main id="main">
+        <section className="ll-hero" aria-labelledby="hero-title">
+          <Image
+            className="ll-landscape"
+            src="/images/access-landscape.webp"
+            alt="A stone path climbing an Alpine ridge toward a gateway beneath a cobalt sky"
+            fill
+            priority
+            sizes="100vw"
+          />
+          <div className="ll-hero-shade" />
+          <LandingNav />
+          <div className="ll-hero-title">
+            <p className="ll-mono">COLLATERAL IN. LIQUIDITY ON.</p>
+            <h1 id="hero-title">
+              Borrow against stocks.
+              <br />
+              Keep your exposure.
+              <span className="ll-star">✳</span>
+            </h1>
           </div>
-        </section>
-
-        <section className="wrap market-demo" id="market-status" aria-labelledby="market-status-title" tabIndex={-1}>
-          <div className="demo-heading">
-            <div>
-              <h2 id="market-status-title">How market hours change your borrowing limit</h2>
-              <p>Pick a session or drag the timeline to see how much your collateral can support. With price and debt held fixed, the health factor stays the same.</p>
-            </div>
-            <span className="demo-caption">Illustrative · US Eastern</span>
-          </div>
-          <MarketStatusExplorer />
-        </section>
-
-        <section className="wrap editorial-section" id="how" aria-labelledby="how-title" tabIndex={-1}>
-          <div className="editorial-intro">
-            <p className="eyebrow">How it works</p>
-            <h2 id="how-title">How a stock-backed USDT loan works</h2>
+          <div className="ll-hero-bottom">
             <p>
-              Lenders supply mock USDT to an Euler vault and receive vault shares. Borrowers deposit one test stock and draw from shared liquidity. The borrow hook checks eligibility, market hours, prices and the keeper heartbeat.
+              Post one stock.
+              <br />
+              Draw USDT from a shared vault.
+              <br />
+              Live on Ink Mainnet.
             </p>
-            <figure className="collateral-figure">
-              <Image
-                src="/assets/collateral-blueprint.webp"
-                alt=""
-                width={1000}
-                height={563}
-                unoptimized
-              />
-              <figcaption>
-                <span className="collateral-asset">
-                  <TokenIcon symbol="NVDAB" />
-                  <span><strong>NVDAB</strong><small>Collateral</small></span>
-                </span>
-                <IconArrow />
-                <span className="collateral-asset">
-                  <TokenIcon symbol="USDT" />
-                  <span><strong>USDT</strong><small>Loan</small></span>
-                </span>
-              </figcaption>
-            </figure>
+            <Link className="ll-button-white" href="/app">
+              Open your workspace <IconArrowUpRight size={20} />
+            </Link>
           </div>
-          <ol className="flow">
-            {STEPS.map((step, index) => (
-              <li key={step.title}>
-                <span className="flow-n num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="ll-hero-foot">
+            <span className="ll-mono">BUILT FOR PEOPLE. READY FOR MARKETS.</span>
+            <a href="#manifesto" aria-label="Discover Reko Finance">
+              <IconArrowDown size={18} />
+            </a>
+            <span className="ll-mono">LIVE ON INK MAINNET ↗</span>
+          </div>
         </section>
 
-        <section className="risk-section" id="risk" aria-labelledby="risk-title" tabIndex={-1}>
-          <div className="wrap editorial-section">
-            <div className="editorial-intro">
-              <p className="eyebrow">Risk design</p>
-              <h2 id="risk-title">What can change your loan limit</h2>
+        <section data-reveal="true" id="manifesto" className="ll-manifesto">
+          <div className="ll-section-label">
+            <span className="ll-mono">01 / THE IDEA</span>
+            <span className="ll-mono">LESS FRICTION. MORE POSSIBILITY.</span>
+          </div>
+          <div className="ll-manifesto-grid">
+            <span className="ll-orbit" aria-hidden="true">✳</span>
+            <div>
+              <h2>
+                Collateral posted.
+                <br />
+                Liquidity unlocked.
+              </h2>
               <p>
-                US stock exchanges close while tokenized shares can keep trading. A price gap at reopening, a stock split or a trading halt can change how much a position can borrow.
+                A holder wants cash without selling the stock. The vault needs to know what was posted, how much can be borrowed, and when the position can be closed.
               </p>
-              <Link className="text-link" href="/docs#risk">
-                Read the borrowing rules <IconArrow />
+              <p>
+                Reko connects a stock vault to a shared USDT vault. Confirm the supply, draw within the session limit, and repay against the same position.
+              </p>
+              <a className="ll-text-link" href="#product">
+                Meet the lending layer <IconArrowDown size={16} />
+              </a>
+            </div>
+          </div>
+          <div className="ll-principles">
+            <div>
+              <span>01</span>
+              <p>
+                Your stock.
+                <br />
+                <em>Your exposure.</em>
+              </p>
+            </div>
+            <div>
+              <span>02</span>
+              <p>
+                Clear limits.
+                <br />
+                <em>Visible health.</em>
+              </p>
+            </div>
+            <div>
+              <span>03</span>
+              <p>
+                Wallet approval.
+                <br />
+                <em>Vault capability.</em>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <MarketsStrip />
+
+        <section data-reveal="true" id="product" className="ll-product">
+          <div className="ll-section-label">
+            <span className="ll-mono">02 / ONE CONNECTED EXPERIENCE</span>
+            <span className="ll-mono">FROM COLLATERAL TO WHAT’S NEXT</span>
+          </div>
+          <div className="ll-product-intro">
+            <h2>
+              One lending flow.
+              <br />
+              One vault stack.
+            </h2>
+            <div>
+              <p>
+                Supply a stock, borrow USDT, and repay from the same workspace. Live on Ink Mainnet. All in one place.
+              </p>
+              <Link className="ll-light-link" href="/app/borrow">
+                Build your position <IconArrowUpRight size={17} />
               </Link>
             </div>
-            <div className="risk-list">
-              {FEATURES.map((feature, index) => (
-                <details key={feature.title} open={index === 0}>
+          </div>
+          <ProductExperience />
+          <div className="ll-product-caption">
+            <span className="ll-mono">EXPLORE THE FLOW ABOVE. THEN OPEN THE LIVE VAULTS.</span>
+            <span>Illustrative example. No real funds or shares move.</span>
+          </div>
+        </section>
+
+        <section data-reveal="true" id="how-it-works" className="ll-journey">
+          <div className="ll-section-label">
+            <span className="ll-mono">03 / A CLEAR PATH FORWARD</span>
+            <span className="ll-mono">START WITH WHAT YOU HOLD</span>
+          </div>
+          <div className="ll-journey-grid">
+            <div className="ll-journey-heading">
+              <h2>
+                Your stocks.
+                <br />
+                Their liquidity.
+              </h2>
+              <p>
+                Collateral for the position you keep.
+                <br />
+                USDT for the cash you need.
+                <br />
+                Limits that keep it all connected.
+              </p>
+              <Link className="ll-text-link" href="/docs">
+                See how it fits together <IconArrowUpRight size={16} />
+              </Link>
+              <div className="ll-path-art" aria-hidden="true">
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
+                <IconArrowUpRight size={55} strokeWidth={1} />
+              </div>
+            </div>
+            <ol className="ll-steps">
+              <li>
+                <span className="ll-mono">01 / SUPPLY</span>
+                <h3>Post one stock.</h3>
+                <p>Choose Tesla, NVIDIA, QQQ, SpaceX or Alphabet, supply it to its Euler vault, and enable it as collateral.</p>
+                <div className="ll-step-icons">
+                  {LANDING_STOCKS.map((stock) => (
+                    <LandingToken key={stock.id} symbol={stock.id} size={28} />
+                  ))}
+                </div>
+                <span className="ll-step-tag">STOCK VAULTS</span>
+              </li>
+              <li>
+                <span className="ll-mono">02 / BORROW</span>
+                <h3>Draw USDT from the shared vault.</h3>
+                <p>The policy hook checks the session limit, prices and keeper heartbeat before the debt vault releases liquidity.</p>
+                <div className="ll-step-icons">
+                  <LandingToken symbol="USDT" size={28} />
+                </div>
+                <span className="ll-step-tag">DEBT VAULT &amp; POLICY</span>
+              </li>
+              <li>
+                <span className="ll-mono">03 / REPAY</span>
+                <h3>Close the loan. Unlock the stock.</h3>
+                <p>Repay USDT in full, then withdraw collateral. Health stays visible while prices and debt change.</p>
+                <div className="ll-step-icons">
+                  <LandingToken symbol="USDT" size={28} />
+                  <LandingToken symbol="TSLAB" size={28} />
+                </div>
+                <span className="ll-step-tag">REPAY &amp; WITHDRAW</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <SessionChart />
+
+        <section data-reveal="true" className="ll-agents">
+          <div className="ll-section-label">
+            <span className="ll-mono">04 / CAPABILITY, WITH BOUNDARIES</span>
+            <span className="ll-mono">SESSION LIMITS ≠ LIQUIDATION</span>
+          </div>
+          <div className="ll-agents-grid">
+            <div>
+              <h2>
+                Markets can move.
+                <br />
+                You set the limits.
+                <br />
+                <em>Exposure stays yours.</em>
+              </h2>
+              <p>
+                Borrowing power follows the stock and the US session. A tighter limit does not by itself liquidate a healthy position.
+              </p>
+              <Link className="ll-button-white" href="/docs/risk">
+                Read the borrowing rules <IconArrowUpRight size={18} />
+              </Link>
+            </div>
+            <div className="ll-permission-sheet">
+              <div className="ll-sheet-header">
+                <span className="ll-mono">THE RISK PRINCIPLE</span>
+                <IconArrowUpRight size={22} />
+              </div>
+              <div className="ll-permission-row">
+                <span>Borrow within the session</span>
+                <p>
+                  One posted stock. A live price.
+                  <br />
+                  Room under the current loan-to-value.
+                </p>
+                <IconCheck size={18} />
+              </div>
+              <div className="ll-permission-row">
+                <span>Keep health above 1</span>
+                <p>
+                  Liquidation uses a 62.5% threshold.
+                  <br />
+                  Price gaps can still change health.
+                </p>
+                <IconCheck size={18} />
+              </div>
+              <div className="ll-permission-row">
+                <span>Keep control</span>
+                <p>
+                  Explicit wallet approvals.
+                  <br />
+                  Collateral stays locked until full repay.
+                </p>
+                <IconCheck size={18} />
+              </div>
+              <div className="ll-sheet-foot">
+                <span className="ll-status-dot" /> Two different limits. One clear boundary.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section data-reveal="true" id="developers" className="ll-developers">
+          <div className="ll-section-label">
+            <span className="ll-mono">05 / BUILT TO FIT</span>
+            <span className="ll-mono">YOUR APP. YOUR STACK.</span>
+          </div>
+          <div className="ll-developer-grid">
+            <div>
+              <h2>
+                One vault model.
+                <br />
+                Across your stack.
+              </h2>
+              <p>
+                Start with the Ink Mainnet workspace. Read vault state with viem. Keep the same Euler debt and collateral model wherever the product goes.
+              </p>
+              <div className="ll-developer-links">
+                <Link className="ll-text-link" href="/docs/architecture">
+                  Explore the vault architecture <IconArrowUpRight size={16} />
+                </Link>
+                <Link className="ll-text-link" href="/docs">
+                  Read the documentation <IconArrowUpRight size={16} />
+                </Link>
+              </div>
+              <p className="ll-small-note">
+                Reko Finance is live on Ink Mainnet. See the docs for wallet setup.
+              </p>
+            </div>
+            <IntegrationCode />
+          </div>
+        </section>
+
+        <section data-reveal="true" id="questions" className="ll-faq">
+          <div className="ll-section-label">
+            <span className="ll-mono">06 / A FEW GOOD QUESTIONS</span>
+            <span className="ll-mono">LET’S MAKE IT CLEAR</span>
+          </div>
+          <div className="ll-faq-grid">
+            <h2>
+              Your questions,
+              <br />
+              <em>answered.</em>
+            </h2>
+            <div>
+              {QUESTIONS.map((item) => (
+                <details className="ll-question" key={item.q}>
                   <summary>
-                    <span className="risk-icon">{feature.icon}</span>
-                    <span>{feature.title}</span>
-                    <span className="disclosure-icon" aria-hidden="true" />
+                    {item.q}
+                    <IconPlus size={19} />
                   </summary>
-                  <p>{feature.body}</p>
+                  <p>{item.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        <div className="wrap project-layout">
-          <section id="roadmap" aria-labelledby="roadmap-title" tabIndex={-1}>
-            <p className="eyebrow">Roadmap</p>
-            <h2 id="roadmap-title">From hackathon deployment to wider launch</h2>
-            <ol className="roadmap">
-              {ROADMAP.map((stage) => (
-                <li className={stage.now ? "stage-now" : undefined} key={stage.tag}>
-                  <p className="stage-tag">{stage.tag}</p>
-                  <div>
-                    <h3>{stage.title}</h3>
-                    <ul>{stage.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section id="docs" aria-labelledby="docs-title" tabIndex={-1}>
-            <p className="eyebrow">Documentation</p>
-            <h2 id="docs-title">Read the design</h2>
-            <ul className="docs">
-              <li>
-                <Link href="/docs">
-                  <IconDoc />
-                  <span><strong>Protocol docs</strong><small>How Loki’s Euler vaults, borrowing rules and liquidation work.</small></span>
-                  <IconArrow />
-                </Link>
-              </li>
-              {DOCS.map((doc) => (
-                <li key={doc.href}>
-                  <Link href={doc.href}>
-                    <IconDoc />
-                    <span><strong>{doc.title}</strong><small>{doc.body}</small></span>
-                    <IconArrow />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        <footer className="ll-footer">
+          <div className="ll-footer-top">
+            <span className="ll-mono">THE NEXT CHAPTER IS YOURS.</span>
+            <span className="ll-mono">REKO / LIVE ON INK MAINNET</span>
+          </div>
+          <div className="ll-footer-cta">
+            <h2>
+              Your stock.
+              <br />
+              Your exposure.
+            </h2>
+            <Link className="ll-button-white" href="/app">
+              Open your workspace <IconArrowUpRight size={20} />
+            </Link>
+          </div>
+          <div className="ll-footer-bottom">
+            <Link href="/" className="ll-brand ll-brand-large" aria-label="Reko Finance home">
+              <img src="/brand/reko-icon.png" alt="" width={36} height={36} />
+              Reko
+            </Link>
+            <nav aria-label="Footer navigation">
+              <a href="#manifesto">Manifesto</a>
+              <Link href="/docs">Documentation</Link>
+              <Link href="/litepaper">Litepaper</Link>
+              <Link href="/app">
+                Dashboard <IconArrowRight size={13} />
+              </Link>
+            </nav>
+            <span>Lending, on your terms.</span>
+          </div>
+        </footer>
       </main>
-
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand" href="#top" aria-label="Loki Finance, back to top">
-            <BrandLogo />
-          </a>
-          <p>Built with Euler Vault Kit on HashKey Chain Testnet</p>
-        </div>
-      </footer>
-    </>
+    </div>
   );
 }
